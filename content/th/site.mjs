@@ -39,7 +39,9 @@ const steps=[
  ['ดูแลหลังการขาย','ช่วยเรื่องการติดตั้ง บำรุงรักษา รับเรื่องประกัน และดูแลระบบสำหรับงานติดตั้งถาวร']
 ];
 workflow.forEach((pair,i)=>pair.forEach((text,j)=>add(text,steps[i][j])));
-add(packages[0].title,'แพ็กเกจอีเวนต์');add(packages[1].title,'แพ็กเกจติดตั้งถาวร');
+add(packages[0].title,'แพ็กเกจอีเวนต์');
+// Article demos (2026-12-02)
+add('More games on the Playground','ดูเกมอื่นในพื้นที่ทดลอง');add('This demo could not load. Try it on the Playground page.','เดโมนี้โหลดไม่สำเร็จ ลองเล่นที่หน้าพื้นที่ทดลองแทน');add(packages[1].title,'แพ็กเกจติดตั้งถาวร');
 add(packages[0].description,'สำหรับกิจกรรมระยะสั้น งานแสดงสินค้า เทศกาล และงานเปิดตัวสินค้า');add(packages[1].description,'สำหรับพิพิธภัณฑ์ พื้นที่ต้อนรับองค์กร ร้านแฟลกชิป และพื้นที่สาธารณะระยะยาว');
 const itemCopy=[
  ['ประสบการณ์ทัชสกรีน','สมุดเยี่ยมชมดิจิทัล แคตตาล็อกสินค้าอินเทอร์แอคทีฟ เกมตอบคำถามแข่งกันหลายคน และแอปของแบรนด์ ที่ผู้ร่วมงานเล่นได้ทันทีในเวลาสั้น ๆ'],
@@ -281,7 +283,21 @@ const articleCopy=[
  ['จำนวนรอบเล่นเท่ากับจำนวนคนไหม?','ไม่ คนหนึ่งคนเล่นได้หลายรอบ ถ้าอยากรู้จำนวนคนต้องมีการลงทะเบียน'],
  ['คนกดปุ่มติดต่อถือเป็น lead แล้วไหม?','ยัง นับเป็น lead เมื่อได้ข้อมูลติดต่อพร้อมความยินยอมจริง'],
  ['ต้องเก็บชื่อทุกคนไหม?','ไม่จำเป็น ถ้าเป้าหมายคือให้บูธคึกคัก การไม่เก็บข้อมูลทำให้คิวเดินเร็วกว่า']
- ],readNext:'อ่านต่อ: เกมหนึ่งรอบควรนานเท่าไร',actions:['บอกเป้าหมายบูธให้เรา','เช็กลิสต์บรีฟ']}
+ ],readNext:'อ่านต่อ: เกมหนึ่งรอบควรนานเท่าไร',actions:['บอกเป้าหมายบูธให้เรา','เช็กลิสต์บรีฟ']},
+ {title:'เกมงานปีใหม่ที่ทั้งห้องลุกขึ้นเชียร์: ไอเดียเกมจอใหญ่สำหรับงานเลี้ยงบริษัท',metaTitle:'เกมงานปีใหม่ งานเลี้ยงบริษัท เกมจอใหญ่ที่ทุกโต๊ะมีส่วนร่วม',description:'งานเลี้ยงปีใหม่มีคนหลายร้อยคนในห้องเดียว ดูว่าเกมแบบไหนเหมาะกับจอใหญ่ ทำให้ทุกโต๊ะมีส่วนร่วม และต้องเริ่มเตรียมเมื่อไรให้ทันงาน',summary:'งานเลี้ยงปีใหม่ไม่เหมือนบูธ คนนั่งประจำโต๊ะ และทั้งห้องมองจอเดียวกัน เกมที่ดีจึงต้องเข้าใจได้ในไม่กี่วินาที และสนุกทั้งคนที่ขึ้นมาเล่นกับคนที่นั่งเชียร์ ถ้างานของคุณอยู่ปลายเดือนนี้ ยังทันถ้าเริ่มคุยตอนนี้',cover:{alt:'ผู้ชายร้องคาราโอเกะผ่านไมโครโฟน โดยมีเพื่อนร่วมเชียร์ท่ามกลางลูกโป่งและกระดาษโปรย',caption:'ภาพสต็อกประกอบแนวคิด ไม่ใช่ผลงานหรือภาพหน้างานของ JPM Media Space · Magnific'},sections:[
+ ['งานเลี้ยงต้องการเกมแบบไหน','บนเวทีงานเลี้ยง เกมไม่ได้มีไว้ให้คนเล่นคนเดียว แต่มีไว้ให้ทั้งห้องมีเรื่องคุยกัน เกมที่ได้ผลมักมี 3 อย่าง: กติกาที่พิธีกรอธิบายได้ในประโยคเดียว รอบสั้นที่ไม่ทำให้ห้องเงียบ และคะแนนบนจอที่ทุกคนเห็นพร้อมกัน'],
+ ['3 แนวเกมที่เข้ากับงานเลี้ยง',[{list:[
+  ['ตอบคำถามแข่งกัน:','ใช้คำถามเรื่องบริษัท ปีที่ผ่านมา หรือคนในทีม ทุกโต๊ะช่วยกันคิดได้ อ่านเพิ่มใน[เกมตอบคำถามสำหรับงานอีเวนต์](insights/event-quiz-game.html)'],
+  ['วงล้อจับรางวัล:','ช่วงแจกของรางวัลดูตื่นเต้นขึ้น เพราะทั้งห้องลุ้นไปกับวงล้อบนจอ ลองหมุนได้ที่[เดโม Lucky Wheel](playground.html#lucky-wheel)'],
+  ['ตัวแทนโต๊ะขึ้นมาแข่ง:','เกมรับไอเทมหรือเกมแตะเป้าที่เล่นจบในหนึ่งนาที ให้แต่ละโต๊ะส่งตัวแทนขึ้นมา คนที่เหลือเชียร์']
+ ]},{demo:'quiz-game'}]],
+ ['ใส่ความเป็นบริษัทคุณลงไปในเกม','โลโก้ สีองค์กร ภาพทีมงาน คำถามที่มีแต่คนในบริษัทตอบได้ สิ่งเหล่านี้ทำให้เกมเป็นของงานคุณจริง ๆ ไม่ใช่เกมสำเร็จรูปที่ใครก็เล่นได้ เราออกแบบภาพและเนื้อหาให้ทั้งหมด ดูบริการ[รับทำเกมอินเทอร์แอคทีฟสำหรับงานอีเวนต์](interactive-event-games.html)'],
+ ['ต้องเริ่มเตรียมเมื่อไร',['เกมสำหรับงานเลี้ยงต้องใช้เวลาอย่างน้อย 1 สัปดาห์ แล้วแต่ว่าต้องปรับเนื้อหาและกติกามากแค่ไหน ถ้างานของคุณอยู่ปลายเดือนธันวาคม ควรส่งบรีฟภายในต้นเดือน อ่าน[ทำเกมอีเวนต์ใช้เวลานานแค่ไหน](insights/event-game-development-timeline.html)','เรื่องจอ: เราไม่ได้รวมจอหรือโปรเจกเตอร์ในงาน ส่วนใหญ่ใช้จอของโรงแรมหรือผู้จัดงาน บอกขนาดจอมาในบรีฟ เราจะออกแบบเกมให้อ่านง่ายจากโต๊ะไกลสุด และทดสอบกับจอจริงก่อนเริ่มงาน ทีมเทคนิคของเราอยู่หน้างานจนจบงาน']]
+ ],faqs:[
+ ['ใช้คำถามเรื่องบริษัทเราเองได้ไหม?','ได้ ส่งคำถามมา หรือให้เราช่วยร่างจากข้อมูลที่คุณให้'],
+ ['ต้องเตรียมนานแค่ไหน?','อย่างน้อย 1 สัปดาห์ ขึ้นกับว่าต้องปรับเกมมากแค่ไหน'],
+ ['ต้องมีจอเองไหม?','ใช่ เราไม่ได้รวมจอหรือโปรเจกเตอร์ เราออกแบบเกมให้เข้ากับจอที่งานมี']
+ ],readNext:'อ่านต่อ: ทำเกมอีเวนต์ใช้เวลานานแค่ไหน',actions:['ส่งบรีฟงานเลี้ยงให้เรา','ลองเดโม']}
 ];
 // Article topics (2026-10-27): hub names, intros and page titles. Dates read in Thai with the Buddhist year.
 const topicCopy={
@@ -297,7 +313,7 @@ articles.forEach(article=>[article.published,article.updated].filter(Boolean).fo
 Object.entries({'Articles worth reading':'บทความที่น่าสนใจ','ARTICLE TOPIC':'หัวข้อบทความ','Article topics':'หัวข้อบทความ','Browse by topic':'เลือกอ่านตามหัวข้อ','Articles on this topic are coming soon.':'บทความในหัวข้อนี้กำลังจะมาเร็ว ๆ นี้','In the meantime, see how we work on this.':'ระหว่างนี้ ลองดูบริการและผลงานที่เกี่ยวข้องของเราได้เลย','RELATED SERVICES & WORK':'บริการและผลงานที่เกี่ยวข้อง','See it in practice':'ดูจากงานจริง','Published':'เผยแพร่','Updated':'อัปเดต','MORE ON THIS TOPIC':'อ่านต่อในหัวข้อนี้','View topic':'ดูหัวข้อนี้','Coming soon':'เร็ว ๆ นี้'}).forEach(([en,th])=>add(en,th));
 // Image alt text and captions: articleCopy[i].cover and the third item of a section ({ alt, caption }).
 const addMedia=(media,th)=>{if(!media||!th)return;if(media.alt&&th.alt)add(media.alt,th.alt);if(media.caption&&th.caption)add(media.caption,th.caption);};
-articles.forEach((article,i)=>{add(article.title,articleCopy[i].title);add(article.summary,articleCopy[i].summary);addMedia(article.cover,articleCopy[i].cover);article.sections.forEach((pair,j)=>pair.forEach((item,k)=>{const th=articleCopy[i].sections[j]?.[k];if(typeof item==='string')add(item,th);else if(Array.isArray(item))item.forEach((p,m)=>{if(typeof p==='string')add(p,th[m]);else if(p.list)p.list.forEach((pair,n)=>typeof pair==='string'?add(pair,th[m].list[n]):pair.forEach((s,o)=>add(s,th[m].list[n][o])));else{p.table.head.forEach((s,o)=>add(s,th[m].table.head[o]));p.table.rows.forEach((row,n)=>row.forEach((s,o)=>add(s,th[m].table.rows[n][o])));}});else addMedia(item,th);}));const copy=articleCopy[i];if(article.metaTitle)add(article.metaTitle,copy.metaTitle);if(article.description)add(article.description,copy.description);(article.faqs||[]).forEach(([q,a],m)=>{add(q,copy.faqs[m][0]);add(a,copy.faqs[m][1]);});(article.actions||[]).forEach(([label],m)=>add(label,copy.actions[m]));if(article.readNext)add(article.readNext[1],copy.readNext);});
+articles.forEach((article,i)=>{add(article.title,articleCopy[i].title);add(article.summary,articleCopy[i].summary);addMedia(article.cover,articleCopy[i].cover);article.sections.forEach((pair,j)=>pair.forEach((item,k)=>{const th=articleCopy[i].sections[j]?.[k];if(typeof item==='string')add(item,th);else if(Array.isArray(item))item.forEach((p,m)=>{if(typeof p==='string')add(p,th[m]);else if(p.demo)return;else if(p.list)p.list.forEach((pair,n)=>typeof pair==='string'?add(pair,th[m].list[n]):pair.forEach((s,o)=>add(s,th[m].list[n][o])));else{p.table.head.forEach((s,o)=>add(s,th[m].table.head[o]));p.table.rows.forEach((row,n)=>row.forEach((s,o)=>add(s,th[m].table.rows[n][o])));}});else addMedia(item,th);}));const copy=articleCopy[i];if(article.metaTitle)add(article.metaTitle,copy.metaTitle);if(article.description)add(article.description,copy.description);(article.faqs||[]).forEach(([q,a],m)=>{add(q,copy.faqs[m][0]);add(a,copy.faqs[m][1]);});(article.actions||[]).forEach(([label],m)=>add(label,copy.actions[m]));if(article.readNext)add(article.readNext[1],copy.readNext);});
 
 export const uiCopy = {
  'Skip to content':'ข้ามไปยังเนื้อหา','Explore':'สำรวจ','Our Work':'ผลงานของเรา','Playground':'พื้นที่ทดลอง','Articles':'บทความ','Partner With Us':'ร่วมงานกับเรา','Let’s talk':'คุยกับเรา','Menu':'เมนู',

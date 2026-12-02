@@ -1693,3 +1693,10 @@ html[lang="th"] .service-hero h1 { font-size: clamp(32px, 3.8vw, 52px); line-hei
 .shape-hand-hint { position: absolute; z-index: 3; left: 50%; bottom: 14px; translate: -50% 0; margin: 0; padding: 6px 14px; border-radius: 999px; background: #000a; color: #fff; font-size: 15px; white-space: nowrap; }
 .shape-hand-hint[hidden] { display: none; }
 @media (max-width: 600px) { .shape-board.is-camera .shape-item { width: 62px; height: 62px; } }
+
+/* Article demos (2026-12-02): a Playground game placed inside an article ({ demo: '<id>' } blocks).
+   The game keeps its own stage sizes; only the spacing around it is set here. */
+.article-demo { margin: 28px 0 8px; }
+.article-demo > .surface { margin: 0; }
+.article-demo .demo-feedback { margin-top: 12px; }
+.article-demo-more { margin-top: 14px !important; font-size: 15px !important; }
