@@ -55,6 +55,23 @@ export const packages = [
   ] }
 ];
 export const projects = [
+  // BBW26 (owner request 2026-12-03): programs for the Binance booth, via the agency GPJ. Visitor faces are blurred in all media.
+  { slug: 'binance-blockchain-week', title: 'Binance Blockchain Week Bangkok 2026', category: 'Immersive', image: 'bbw26-claw-machine.webp', alt: 'A player in a harness and helmet lifted above the ball pit at the Human Claw Machine', video: 'bbw26-highlights.mp4',
+    credit: 'Booth activations for Binance · with GPJ (George P. Johnson)',
+    storyHeading: ['Four activations,', 'one booth.'],
+    story: { overview: 'At Binance Blockchain Week Bangkok 2026, JPM Media Space built and ran the programs behind four activations in the Binance booth: the Human Claw Machine, the Digital Time Capsule, the Voices of Binance LED wall, and the HODL challenge. We worked with the agency GPJ.', interaction: 'In the Human Claw Machine, players in a harness were lifted above a ball pit while a touchscreen recorded them. The clip was converted to a 9:16 video they could download with a QR code. The Digital Time Capsule asked visitors a random question on camera, and HODL challenged players to hang on a bar as long as they could, with a timer and top rankings on screen.', approach: 'Time Capsule videos went to a shared folder, where staff approved them before they played on the Voices of Binance LED wall, five at a time, with controls to pin or switch a video. Our team set up and tested every system on site before the doors opened.' },
+    gallery: [
+      { image: 'bbw26-led-wall.webp', size: [1600, 900], alt: 'The Voices of Binance LED wall playing visitor videos, faces blurred', caption: 'Voices of Binance: approved Time Capsule videos on the LED wall.' },
+      { image: 'bbw26-hodl-play.webp', size: [900, 1600], alt: 'A player hanging from the HODL bar while a staff member keeps watch', caption: 'HODL: how long can you hang on?' },
+      { image: 'bbw26-hodl-led.webp', size: [1600, 900], alt: 'The HODL leaderboard screen next to the Voices of Binance wall', caption: 'The HODL timer and top rankings beside the LED wall.' },
+      { image: 'bbw26-team-setup.webp', size: [1600, 1204], alt: 'A JPM Media Space developer setting up the booth systems backstage', caption: 'Setting up the systems on site.' },
+      { image: 'bbw26-testing.webp', size: [1600, 1204], alt: 'Testing the recording touchscreen before the event opened', caption: 'Testing the recording kiosk before the doors opened.' }
+    ],
+    facts: [
+      ['Discipline', 'Interactive booth activations'],
+      ['Technology reference', 'Touchscreen recording kiosks, 9:16 video conversion with QR download, LED wall playback with a staff approval step, and the HODL timer and leaderboard.'],
+      ['Credit', 'Programs developed by JPM Media Space for Binance Blockchain Week Bangkok 2026, working with the agency GPJ (George P. Johnson). Visitor faces are blurred.']
+    ] },
   { slug: 'punthai-coffee', title: 'Punthai Coffee', category: 'Immersive', image: 'Punthai.png', alt: 'Visitor interacting with the large Punthai Coffee interactive wall', video: 'Punthai 1.mp4', story: { overview: 'A large-format brand experience brings Punthai’s visual world into an exhibition setting. The installation places visitors in front of an animated display, making movement part of the encounter with the brand.', interaction: 'The supplied project footage shows a visitor facing the display and reaching toward the animated scene. The screen gives the surrounding booth an active focal point and invites people to take part.', approach: 'Brand illustration, animation, and a full-scale display come together as one experience. The result shown in the footage is a visual interaction designed for a shared physical space.' } },
   { slug: 'nicholas-shrine', title: 'Shrine of Blessed Nicholas Bunkerd', category: 'Immersive', image: 'Nicholas.webp', alt: 'Exterior of the Shrine of Blessed Nicholas Bunkerd church', video: 'สักการสถาน นักบุญ Nicolas 1.mp4' },
   { slug: 'bcc-power', title: 'BCC Power Technologies', category: 'Touchscreen', image: 'BPT logo.png', alt: 'BCC Power Technologies (BPT) logo', video: 'BCC_Power.mp4' },

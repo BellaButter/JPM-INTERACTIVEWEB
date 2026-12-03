@@ -56,6 +56,11 @@ const stories={
  'วิดีโอโครงการแสดงให้เห็นผู้ชมยืนหน้าจอและเอื้อมมือไปหาฉากแอนิเมชัน จอนี้จึงกลายเป็นจุดดึงดูดของบูธ และชวนให้คนรอบ ๆ อยากเข้ามาลองเล่น',
  'ภาพประกอบของแบรนด์ แอนิเมชัน และจอขนาดใหญ่ทำงานร่วมกันเป็นประสบการณ์เดียว เกิดเป็นการโต้ตอบผ่านภาพที่ผู้คนสนุกไปด้วยกันในพื้นที่จริง'
  ],
+ 'binance-blockchain-week':[
+ 'ในงาน Binance Blockchain Week Bangkok 2026 เราพัฒนาและดูแลโปรแกรมเบื้องหลัง 4 กิจกรรมในบูธ Binance ได้แก่ Human Claw Machine, Digital Time Capsule, ผนัง LED Voices of Binance และ HODL challenge โดยทำงานร่วมกับเอเจนซี GPJ',
+ 'ใน Human Claw Machine ผู้เล่นใส่สายรัดตัวแล้วถูกยกลอยเหนือบ่อบอล ระหว่างนั้นจอทัชสกรีนบันทึกวิดีโอไว้ แล้วแปลงเป็นคลิปแนวตั้ง 9:16 ให้สแกน QR ดาวน์โหลดกลับไปได้ ส่วน Digital Time Capsule ชวนผู้ร่วมงานตอบคำถามสุ่มหน้ากล้อง และ HODL ท้าให้ผู้เล่นโหนบาร์ให้นานที่สุด พร้อมตัวจับเวลาและตารางอันดับบนจอ',
+ 'วิดีโอจาก Time Capsule ถูกส่งเข้าโฟลเดอร์กลาง ให้ทีมงานคัดก่อนขึ้นจอ LED Voices of Binance ครั้งละ 5 คลิป และปักหมุดหรือสลับคลิปได้ทันที ทีมของเราติดตั้งและทดสอบทุกระบบที่หน้างานก่อนเปิดงาน'
+ ],
  dynasty:[
  'แอปพลิเคชันประวัติศาสตร์แบบอินเทอร์แอคทีฟที่พาผู้ชมไปดูภาพเก่าผ่านหน้าจอที่เลือกสำรวจได้ ผู้ชมไม่ต้องดูตามลำดับตายตัว แต่เลือกเรื่องที่อยากรู้ได้เอง',
  'ตัวอย่างแอปแบ่งหมวดด้วยภาพ ทั้งสถานที่ ประวัติศาสตร์ราชวงศ์ และบุคคล พร้อมเลือกภาษาไทยหรืออังกฤษได้ ผู้ชมจึงเริ่มจากเรื่องที่ตัวเองสนใจได้ทันที',
@@ -63,6 +68,24 @@ const stories={
  ]
 };
 projects.filter(p=>p.story).forEach(project=>Object.values(project.story).forEach((text,i)=>add(text,stories[project.slug][i])));
+// BBW26 project page (owner request 2026-12-03).
+add("Booth activations for Binance · with GPJ (George P. Johnson)","กิจกรรมในบูธ Binance · ร่วมงานกับ GPJ (George P. Johnson)");
+add("Four activations,","สี่กิจกรรม");
+add("one booth.","ในบูธเดียว");
+add("A player in a harness and helmet lifted above the ball pit at the Human Claw Machine","ผู้เล่นใส่สายรัดตัวและหมวกกันน็อก ลอยอยู่เหนือบ่อบอลของ Human Claw Machine");
+add("The Voices of Binance LED wall playing visitor videos, faces blurred","ผนัง LED Voices of Binance เล่นวิดีโอของผู้ร่วมงาน ใบหน้าถูกเบลอไว้");
+add("Voices of Binance: approved Time Capsule videos on the LED wall.","Voices of Binance: วิดีโอจาก Time Capsule ที่ผ่านการคัดแล้วขึ้นจอ LED");
+add("A player hanging from the HODL bar while a staff member keeps watch","ผู้เล่นโหนบาร์ HODL โดยมีทีมงานคอยดูแล");
+add("HODL: how long can you hang on?","HODL: คุณโหนได้นานแค่ไหน");
+add("The HODL leaderboard screen next to the Voices of Binance wall","จอตารางอันดับ HODL ข้างผนัง Voices of Binance");
+add("The HODL timer and top rankings beside the LED wall.","ตัวจับเวลาและตารางอันดับ HODL ข้างผนัง LED");
+add("A JPM Media Space developer setting up the booth systems backstage","นักพัฒนาของ JPM Media Space ตั้งค่าระบบหลังบูธ");
+add("Setting up the systems on site.","ตั้งค่าระบบที่หน้างาน");
+add("Testing the recording touchscreen before the event opened","ทดสอบจอทัชสกรีนบันทึกวิดีโอก่อนเปิดงาน");
+add("Testing the recording kiosk before the doors opened.","ทดสอบจอบันทึกวิดีโอก่อนเปิดงาน");
+add("Interactive booth activations","กิจกรรมอินเทอร์แอคทีฟในบูธ");
+add("Touchscreen recording kiosks, 9:16 video conversion with QR download, LED wall playback with a staff approval step, and the HODL timer and leaderboard.","จอทัชสกรีนบันทึกวิดีโอ แปลงคลิปเป็น 9:16 พร้อมดาวน์โหลดผ่าน QR ระบบเล่นวิดีโอบนผนัง LED ที่ทีมงานคัดก่อนขึ้นจอ และตัวจับเวลาพร้อมตารางอันดับของ HODL");
+add("Programs developed by JPM Media Space for Binance Blockchain Week Bangkok 2026, working with the agency GPJ (George P. Johnson). Visitor faces are blurred.","โปรแกรมพัฒนาโดย JPM Media Space สำหรับ Binance Blockchain Week Bangkok 2026 ร่วมงานกับเอเจนซี GPJ (George P. Johnson) ภาพใบหน้าผู้ร่วมงานถูกเบลอไว้");
 // Event package starting prices for article copy (thaiEventPrice is defined further down).
 const articlePrice=index=>packages[0].items[index].startingPrice.toLocaleString('en-US')+'.-';
 const articleCopy=[
