@@ -83,7 +83,9 @@ add("A JPM Media Space developer setting up the booth systems backstage","นั
 add("Setting up the systems on site.","ตั้งค่าระบบที่หน้างาน");
 add("Testing the recording touchscreen before the event opened","ทดสอบจอทัชสกรีนบันทึกวิดีโอก่อนเปิดงาน");
 add("Testing the recording kiosk before the doors opened.","ทดสอบจอบันทึกวิดีโอก่อนเปิดงาน");
-add("Interactive booth activations","กิจกรรมอินเทอร์แอคทีฟในบูธ");
+add("Touchscreen programs and back-end systems","โปรแกรมทัชสกรีนและระบบหลังบ้าน");
+add("TOUCHSCREEN & BACK-END","ทัชสกรีนและระบบหลังบ้าน");
+add("TOUCHSCREEN & BACK-END / PROJECT REFERENCE","ทัชสกรีนและระบบหลังบ้าน / ผลงานอ้างอิง");
 add("Touchscreen recording kiosks, 9:16 video conversion with QR download, LED wall playback with a staff approval step, and the HODL timer and leaderboard.","จอทัชสกรีนบันทึกวิดีโอ แปลงคลิปเป็น 9:16 พร้อมดาวน์โหลดผ่าน QR ระบบเล่นวิดีโอบนผนัง LED ที่ทีมงานคัดก่อนขึ้นจอ และตัวจับเวลาพร้อมตารางอันดับของ HODL");
 add("Programs developed by JPM Media Space for Binance Blockchain Week Bangkok 2026, working with the agency GPJ (George P. Johnson). Visitor faces are blurred.","โปรแกรมพัฒนาโดย JPM Media Space สำหรับ Binance Blockchain Week Bangkok 2026 ร่วมงานกับเอเจนซี GPJ (George P. Johnson) ภาพใบหน้าผู้ร่วมงานถูกเบลอไว้");
 // Event package starting prices for article copy (thaiEventPrice is defined further down).

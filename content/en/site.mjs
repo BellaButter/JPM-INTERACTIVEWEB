@@ -56,7 +56,7 @@ export const packages = [
 ];
 export const projects = [
   // BBW26 (owner request 2026-12-03): programs for the Binance booth, via the agency GPJ. Visitor faces are blurred in all media.
-  { slug: 'binance-blockchain-week', title: 'Binance Blockchain Week Bangkok 2026', category: 'Immersive', image: 'bbw26-cover.webp', alt: 'The lit truss and ball pit of Binance Grab in the Binance booth, faces blurred', video: 'bbw26-highlights.mp4',
+  { slug: 'binance-blockchain-week', title: 'Binance Blockchain Week Bangkok 2026', category: 'Touchscreen', label: 'Touchscreen & Back-end', image: 'bbw26-cover.webp', alt: 'The lit truss and ball pit of Binance Grab in the Binance booth, faces blurred', video: 'bbw26-highlights.mp4',
     credit: 'Booth activations for Binance · with GPJ (George P. Johnson)',
     storyHeading: ['Three activations,', 'one event.'],
     story: { overview: 'At Binance Blockchain Week Bangkok 2026, JPM Media Space built and ran the programs behind three activations in the Binance booth: Binance Grab, Voices of Binance, and the HODL challenge. We worked with the agency GPJ.', interaction: 'In Binance Grab, players in a harness were lifted above a ball pit while a touchscreen recorded them. The clip was converted to a 9:16 video they could download with a QR code. At Voices of Binance, visitors answered a random question on camera, and HODL challenged players to hang on a bar as long as they could, with a timer and top rankings on screen.', approach: 'Voices of Binance videos went to a shared folder, where staff approved them before they played on the LED wall, five at a time, with controls to pin or switch a video. Our team set up and tested every system on site before the doors opened.' },
@@ -68,7 +68,7 @@ export const projects = [
       { image: 'bbw26-testing.webp', size: [1600, 1204], alt: 'Testing the recording touchscreen before the event opened', caption: 'Testing the recording kiosk before the doors opened.' }
     ],
     facts: [
-      ['Discipline', 'Interactive booth activations'],
+      ['Discipline', 'Touchscreen programs and back-end systems'],
       ['Technology reference', 'Touchscreen recording kiosks, 9:16 video conversion with QR download, LED wall playback with a staff approval step, and the HODL timer and leaderboard.'],
       ['Credit', 'Programs developed by JPM Media Space for Binance Blockchain Week Bangkok 2026, working with the agency GPJ (George P. Johnson). Visitor faces are blurred.']
     ] },
