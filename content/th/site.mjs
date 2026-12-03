@@ -70,8 +70,8 @@ const stories={
 projects.filter(p=>p.story).forEach(project=>Object.values(project.story).forEach((text,i)=>add(text,stories[project.slug][i])));
 // BBW26 project page (owner request 2026-12-03).
 add("Booth activations for Binance · with GPJ (George P. Johnson)","กิจกรรมในบูธ Binance · ร่วมงานกับ GPJ (George P. Johnson)");
-add("Four activations,","สี่กิจกรรม");
-add("one booth.","ในบูธเดียว");
+add("Four activations,","ดูแลระบบ 4 กิจกรรม");
+add("one event.","ในงานเดียว");
 add("A player in a harness and helmet lifted above the ball pit at the Human Claw Machine","ผู้เล่นใส่สายรัดตัวและหมวกกันน็อก ลอยอยู่เหนือบ่อบอลของ Human Claw Machine");
 add("The Voices of Binance LED wall playing visitor videos, faces blurred","ผนัง LED Voices of Binance เล่นวิดีโอของผู้ร่วมงาน ใบหน้าถูกเบลอไว้");
 add("Voices of Binance: approved Time Capsule videos on the LED wall.","Voices of Binance: วิดีโอจาก Time Capsule ที่ผ่านการคัดแล้วขึ้นจอ LED");
