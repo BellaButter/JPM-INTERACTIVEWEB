@@ -72,7 +72,7 @@ projects.filter(p=>p.story).forEach(project=>Object.values(project.story).forEac
 add("Booth activations for Binance · with GPJ (George P. Johnson)","กิจกรรมในบูธ Binance · ร่วมงานกับ GPJ (George P. Johnson)");
 add("Four activations,","ดูแลระบบ 4 กิจกรรม");
 add("one event.","ในงานเดียว");
-add("A player in a harness and helmet lifted above the ball pit at the Human Claw Machine","ผู้เล่นใส่สายรัดตัวและหมวกกันน็อก ลอยอยู่เหนือบ่อบอลของ Human Claw Machine");
+add("The lit truss and ball pit of the Human Claw Machine in the Binance booth, faces blurred","โครงทรัสเรืองแสงและบ่อบอลของ Human Claw Machine ในบูธ Binance ใบหน้าผู้คนถูกเบลอไว้");
 add("The Voices of Binance LED wall playing visitor videos, faces blurred","ผนัง LED Voices of Binance เล่นวิดีโอของผู้ร่วมงาน ใบหน้าถูกเบลอไว้");
 add("Voices of Binance: approved Time Capsule videos on the LED wall.","Voices of Binance: วิดีโอจาก Time Capsule ที่ผ่านการคัดแล้วขึ้นจอ LED");
 add("A player hanging from the HODL bar while a staff member keeps watch","ผู้เล่นโหนบาร์ HODL โดยมีทีมงานคอยดูแล");
