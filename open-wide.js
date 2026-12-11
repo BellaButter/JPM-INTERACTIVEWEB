@@ -27,7 +27,7 @@ export function setupOpenWide(t){
  const mask=document.createElement('div');mask.className='wide-mask-holder';mask.hidden=true;mask.innerHTML=maskSvg();
  const hint=document.createElement('p');hint.className='shape-hand-hint';hint.hidden=true;
  board.append(video,thrower,mask,mouthRing,hint);
- let state='ready',mode='tap',stream=null,landmarker=null,loop=0,items=[],score=0,eaten=0,bombs=0,bestScore=0,remaining=30,deadline=0,nextSpawn=0,lastFrame=0,lastSeen=0,lastVideoTime=-1,open=false,mood='ready',moodUntil=0;
+ let state='ready',mode='tap',stream=null,landmarker=null,loop=0,items=[],score=0,eaten=0,bombs=0,bestScore=0,remaining=30,deadline=0,nextSpawn=0,lastFrame=0,lastSeen=0,lastVideoTime=-1,open=false,mood='',moodUntil=0;
 
  const rules=()=>LEVELS[level.value]||LEVELS.normal;
  function preview(){$('#wide-brand-preview').textContent=brand.value.trim()||t('Your brand');stage.dataset.color=color.value;}

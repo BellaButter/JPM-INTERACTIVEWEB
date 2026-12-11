@@ -92,6 +92,8 @@ export function demoLibrary() {
     {id:'lucky-wheel',tags:['Lead capture','Prize draw'],title:'Lucky Wheel',category:'games',text:'Sign up, then spin for a prize. Set your own prizes and how often each one comes up.',art:'game'},
     {id:'quiz-game',tags:['Leaderboard','Brand learning'],title:'Quick Quiz',category:'games',text:'Answer timed questions about the brand and compare scores on the leaderboard.',art:'code'},
     {id:'shape-hunt',tags:['Focus game','Touch'],title:'Shape Hunt',category:'games',text:'Find the shape and color the game asks for among look-alikes, before time runs out.',art:'game'},
+    {id:'copy-me',tags:['Memory game','Camera'],title:'Copy Me',category:'games',text:'Watch a row of hand signs, then copy them in the same order with your hand.',art:'game'},
+    {id:'open-wide',tags:['Face game','Camera'],title:'Open Wide',category:'games',text:'Catch the snacks the mascot tosses with your mouth. Avoid the bombs.',art:'game'},
     { id:'scratch-reveal',tags:['Reveal','Touch'], title:'Scratch Reveal', category:'interactive', label:'REVEAL · MOUSE / TOUCH / KEYBOARD', text:'Part the mist and discover a moving world of light.', art:'room' },
     { id:'product-explorer',tags:['Touchscreen catalog','Swipe'], title:'Product Explorer', category:'interactive', label:'EXPLORER · MOUSE / TOUCH / KEYBOARD', text:'Slide through product cards and tap a topic to reveal more details.', art:'projection' },
     {id:'atmosphere-room',tags:['Projection room','Tap the walls'],title:'Projection Room',category:'immersive',text:'Step into a projection room with moving images on the walls and floor.',art:'room'},

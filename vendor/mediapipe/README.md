@@ -1,6 +1,6 @@
-# MediaPipe hand tracking (vendored)
+# MediaPipe hand and face tracking (vendored)
 
-Used by Shape Hunt hand mode (`shape-hunt.js`). Loaded only when a player chooses "Play with your hand".
+Used by Shape Hunt hand mode (`shape-hunt.js`) and the camera games Copy Me and Open Wide (`camera-kit.js`). Loaded only when a player starts a camera round.
 
 - `tasks-vision-0.10.14/`: `@mediapipe/tasks-vision` 0.10.14 from npm (via cdn.jsdelivr.net), files unchanged except the source-map comment removed from `vision_bundle.mjs`.
 - `hand_landmarker.task`: Hand Landmarker model, float16 v1, from storage.googleapis.com/mediapipe-models.
@@ -8,4 +8,4 @@ Used by Shape Hunt hand mode (`shape-hunt.js`). Loaded only when a player choose
 
 To update, download a newer version into a new `tasks-vision-<version>/` folder and change `VISION` in `shape-hunt.js`.
 
-- `face_landmarker.task`: Face Landmarker model with blendshapes, float16 v1, from storage.googleapis.com/mediapipe-models (sha256 64184e22…). Used by the mouth feed draft game.
+- `face_landmarker.task`: Face Landmarker model with blendshapes, float16 v1, from storage.googleapis.com/mediapipe-models (sha256 64184e22…). Used by Open Wide.

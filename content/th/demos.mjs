@@ -372,7 +372,7 @@ export const demoCopy = {
  'Hand signs':'ท่ามือ',
  'End game to edit':'จบเกมเพื่อปรับแต่ง',
  'Start the game, watch the mascot, then copy its hand signs.':'เริ่มเกม ดูน้องทำท่า แล้วทำตามให้ถูก',
- 'Copy the mascot’s hand signs in the same order.':'ทำท่ามือตามน้องมาสคอตให้ถูกลำดับ',
+ 'Watch a row of hand signs, then copy them in the same order with your hand.':'ดูท่ามือให้ดี แล้วใช้มือทำตามให้ถูกลำดับ',
  'Memory game':'เกมความจำ',
  'Camera':'กล้อง',
  'Fist':'กำมือ',

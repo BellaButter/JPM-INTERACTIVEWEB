@@ -19,6 +19,8 @@ const DEMOS = [
   ['lucky-wheel', '.wheel-stage', `const box=document.querySelector('#wheel-signup'); box.checked=false; box.dispatchEvent(new Event('change')); await wait(200);`],
   ['quiz-game', '.quiz-stage', `document.querySelector('#quiz-start').click(); await wait(2500);`],
   ['shape-hunt', '.shape-stage', `document.querySelector('#shape-start-tap').click(); await wait(900); const hit=[...document.querySelectorAll('#shape-board .shape-item')].find(b=>/pink circle|วงกลมสีชมพู/.test(b.getAttribute('aria-label'))); hit?.click(); await wait(700);`],
+  ['copy-me', '.copy-stage', `document.querySelector('#copy-start-tap').click(); await wait(1500);`],
+  ['open-wide', '.wide-stage', `document.querySelector('#wide-start-tap').click(); await wait(3200);`],
   ['scratch-reveal', '.scratch-stage', `document.querySelector('#scratch-reveal-button')?.click(); await wait(1400);`],
   ['product-explorer', '#product-explorer .catalog-carousel', `await wait(600);`],
   ['atmosphere-room', '.atmosphere-scene', `await wait(1500);`],
