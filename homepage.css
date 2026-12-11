@@ -1772,7 +1772,7 @@ html[lang="th"] .service-hero h1 { font-size: clamp(32px, 3.8vw, 52px); line-hei
 .wide-item { position: absolute; z-index: 3; left: 0; top: 0; pointer-events: none; will-change: transform; }
 .wide-item-svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 5px 6px #0009); }
 .wide-item.is-bomb .wide-item-svg { filter: drop-shadow(0 0 8px #ff6b81aa) drop-shadow(0 5px 6px #0009); }
-.wide-mouth { position: absolute; z-index: 4; left: 0; top: 0; border: 3px dashed #ffffffaa; border-radius: 50%; pointer-events: none; transition: border-color .1s, background-color .1s; }
+.wide-mouth { position: absolute; z-index: 4; left: 0; top: 0; will-change: transform; border: 3px dashed #ffffffaa; border-radius: 50%; pointer-events: none; transition: border-color .1s, background-color .1s; }
 .wide-mouth.is-open { border-style: solid; border-color: #7be0b0; background: #7be0b033; }
 .wide-mouth[hidden], .wide-mask-holder[hidden] { display: none; }
 .wide-mask-holder { position: absolute; z-index: 3; left: 0; top: 0; pointer-events: none; transform-origin: 50% 50%; }

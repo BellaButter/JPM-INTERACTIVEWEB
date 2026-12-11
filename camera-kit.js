@@ -4,9 +4,10 @@ const VISION=new URL('./vendor/mediapipe/tasks-vision-0.10.14',import.meta.url).
 const MODELS={hand:new URL('./vendor/mediapipe/hand_landmarker.task',import.meta.url).href,face:new URL('./vendor/mediapipe/face_landmarker.task',import.meta.url).href};
 const cache={};
 
-export async function openCamera(video){
+// size: requested frame size. The trackers shrink frames anyway, so smaller frames only cut the work per frame.
+export async function openCamera(video,size=[960,720]){
  if(!navigator.mediaDevices?.getUserMedia)throw new Error('no camera');
- const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:960},height:{ideal:720}},audio:false});
+ const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:size[0]},height:{ideal:size[1]}},audio:false});
  video.srcObject=stream;await video.play();return stream;
 }
 export function closeCamera(video,stream){stream?.getTracks().forEach(track=>track.stop());video.srcObject=null;}

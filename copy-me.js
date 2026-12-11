@@ -134,7 +134,7 @@ export function setupCopyMe(t){
    setState('loading');$('#copy-result').textContent=t('Starting the camera…');$('#copy-result-copy').textContent=t('Allow camera access when your browser asks.');best.hidden=true;
    const id=run;
    try{
-    stream=await openCamera(video);
+    stream=await openCamera(video,[640,480]);
     $('#copy-result').textContent=t('Loading hand tracking…');$('#copy-result-copy').textContent=t('This takes a few seconds the first time.');
     landmarker=await loadTracker('hand');
     play.classList.add('is-camera');lastSeen=performance.now();cancelAnimationFrame(loop);loop=requestAnimationFrame(track);

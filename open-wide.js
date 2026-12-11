@@ -27,7 +27,7 @@ export function setupOpenWide(t){
  const mask=document.createElement('div');mask.className='wide-mask-holder';mask.hidden=true;mask.innerHTML=maskSvg();
  const hint=document.createElement('p');hint.className='shape-hand-hint';hint.hidden=true;
  board.append(video,thrower,mask,mouthRing,hint);
- let state='ready',mode='tap',stream=null,landmarker=null,loop=0,items=[],score=0,eaten=0,bombs=0,bestScore=0,remaining=30,deadline=0,nextSpawn=0,lastFrame=0,lastSeen=0,open=false,mood='ready',moodUntil=0;
+ let state='ready',mode='tap',stream=null,landmarker=null,loop=0,items=[],score=0,eaten=0,bombs=0,bestScore=0,remaining=30,deadline=0,nextSpawn=0,lastFrame=0,lastSeen=0,lastVideoTime=-1,open=false,mood='ready',moodUntil=0;
 
  const rules=()=>LEVELS[level.value]||LEVELS.normal;
  function preview(){$('#wide-brand-preview').textContent=brand.value.trim()||t('Your brand');stage.dataset.color=color.value;}
@@ -74,6 +74,8 @@ export function setupOpenWide(t){
  // ---- Camera ----
  function trackFace(now){
   if(!landmarker||video.readyState<2)return;
+  // Only read new camera frames, so the tracker never falls behind the picture on screen.
+  if(video.currentTime===lastVideoTime)return;lastVideoTime=video.currentTime;
   let result;try{result=landmarker.detectForVideo(video,now);}catch{return;}
   const lm=result.faceLandmarks?.[0];
   if(!lm){mouthRing.hidden=true;mask.hidden=true;hint.hidden=state!=='playing'||now-lastSeen<1200;return;}
@@ -102,7 +104,7 @@ export function setupOpenWide(t){
   if(choice==='hand'){
    setState('loading');$('#wide-result').textContent=t('Starting the camera…');$('#wide-result-copy').textContent=t('Allow camera access when your browser asks.');best.hidden=true;
    try{
-    stream=await openCamera(video);
+    stream=await openCamera(video,[640,480]);
     $('#wide-result').textContent=t('Loading face tracking…');$('#wide-result-copy').textContent=t('This takes a few seconds the first time.');
     landmarker=await loadTracker('face');
     board.classList.add('is-camera');lastSeen=performance.now();
