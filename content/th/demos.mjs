@@ -419,5 +419,27 @@ export const demoCopy = {
  'Bomb! −15 points.':'โดนระเบิด! หัก 15 คะแนน',
  '{eaten} snacks eaten · {bombs} bombs':'งับขนมได้ {eaten} ชิ้น · โดนระเบิด {bombs} ครั้ง',
  'Open your mouth to catch the snacks. Keep it shut for bombs!':'อ้าปากงับขนม แต่หุบปากไว้ถ้าเป็นระเบิด!',
- 'Tap the snacks to eat them. Leave the bombs alone!':'แตะขนมเพื่องับ อย่าไปแตะระเบิด!'
+ 'Tap the snacks to eat them. Leave the bombs alone!':'แตะขนมเพื่องับ อย่าไปแตะระเบิด!',
+ // Copy Me rules revised by the owner (2026-12-11): one mistake ends the game, one clock for the whole game, no mascot
+ 'Watch the signs.':'ดูท่าให้ดี',
+ 'A memory game played with hand signs. The screen shows a row of signs, the player repeats them in the same order. Each round adds one more.':'เกมความจำที่เล่นด้วยท่ามือ จอจะโชว์ท่ามือทีละท่า ผู้เล่นต้องทำตามให้ครบตามลำดับ ทุกรอบจะเพิ่มขึ้นอีกหนึ่งท่า',
+ 'One wrong sign and the game starts over. Go as far as you can before the game clock runs out.':'ทำผิดท่าเดียวต้องเริ่มใหม่ ไปให้ไกลที่สุดก่อนหมดเวลาของเกม',
+ 'Game length':'เวลาต่อเกม',
+ '90 seconds':'90 วินาที',
+ 'Ready':'พร้อมเล่น',
+ 'Can you copy the signs?':'ทำท่าตามได้ครบไหม?',
+ 'Watch the hand signs, then copy them in the same order. Each round adds one more. One wrong sign and you start over.':'ดูท่ามือให้ดี แล้วทำตามให้ถูกลำดับ ทุกรอบจะเพิ่มอีกหนึ่งท่า ทำผิดท่าเดียวต้องเริ่มใหม่',
+ 'Start the game, watch the hand signs, then copy them.':'เริ่มเกม ดูท่ามือ แล้วทำตามให้ถูก',
+ 'Watch: sign {i} of {n}':'ดูให้ดี · ท่าที่ {i} จาก {n}',
+ 'Your turn: sign {i} of {n}':'ตาคุณ · ท่าที่ {i} จาก {n}',
+ 'Round {n}: watch, then copy {count} signs in order.':'รอบ {n}: ดูท่า แล้วทำตาม {count} ท่าให้ถูกลำดับ',
+ 'Wrong sign! Start over':'ผิดท่า! ต้องเริ่มใหม่',
+ 'Time is up!':'หมดเวลา!',
+ 'You did':'คุณทำ',
+ 'The right sign':'ท่าที่ถูก',
+ '{score} points · {rounds} rounds cleared':'{score} คะแนน · ผ่าน {rounds} รอบ',
+ 'Start over with your hand':'เริ่มใหม่ด้วยมือ (เปิดกล้อง)',
+ 'Start over by tapping':'เริ่มใหม่ด้วยการแตะจอ',
+ 'Wrong sign: you did {wrong}, the right sign was {right}. The game starts over.':'ผิดท่า: คุณทำ{wrong} แต่ท่าที่ถูกคือ{right} ต้องเริ่มเกมใหม่',
+ 'Time is up: {score} points.':'หมดเวลา: {score} คะแนน'
 };

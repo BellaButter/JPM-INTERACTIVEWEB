@@ -1,14 +1,15 @@
 import { demoStarted } from './demo-measurement.js';
-import {mascot,overlayMascot,pop,shake,confetti,sound} from './game-kit.js';
+import {pop,confetti,sound,lowTime} from './game-kit.js';
 import {openCamera,closeCamera,loadTracker,cameraMessage} from './camera-kit.js';
-// Copy Me (owner pick 2026-12-11, draft): the mascot shows a row of hand signs, the player repeats them in order.
-// Each round adds one sign. A wrong sign or running out of time costs a life; three lives per game.
+// Copy Me (owner pick 2026-12-11, draft; rules revised by the owner the same day): the game shows a row of hand signs,
+// the player repeats them in order, and each round adds one sign. One wrong sign ends the game. The clock counts down
+// for the whole game (30/60/90 s). No mascot on this stage: a coloured label says whether to watch, copy, or start over.
 // Camera mode reads the sign with MediaPipe Hand Landmarker on this device; the buttons under the stage (or keys 1-5) always work too.
 const SIGNS=['fist','open','peace','point','thumb'];
 const SIGN_NAMES={fist:'Fist',open:'Open hand',peace:'Peace sign',point:'Point up',thumb:'Thumbs up'};
 // Easy uses three signs and a slower demo.
-const SPEEDS={easy:{signs:['fist','open','peace'],show:1100,answer:8},normal:{signs:SIGNS,show:850,answer:6},hard:{signs:SIGNS,show:600,answer:4}};
-const HOLD=300,WRONG_HOLD=700,LIVES=3,START_LENGTH=2;
+const SPEEDS={easy:{signs:["fist","open","peace"],show:1100},normal:{signs:SIGNS,show:850},hard:{signs:SIGNS,show:600}};
+const HOLD=300,WRONG_HOLD=700,START_LENGTH=2;
 const pick=list=>list[Math.floor(Math.random()*list.length)];
 
 // Drawn hands (right hand, palm towards the viewer) so every sign shares the game kit art style.
@@ -42,70 +43,69 @@ export function readSign(lm,aspect=4/3){
 export function setupCopyMe(t){
  const $=selector=>document.querySelector(selector);
  const stage=$('.copy-stage');if(!stage)return;
- const brand=$('#copy-brand'),color=$('#copy-color'),speed=$('#copy-speed'),resetButton=$('#copy-reset-settings');
+ const brand=$('#copy-brand'),color=$('#copy-color'),speed=$('#copy-speed'),duration=$('#copy-duration'),resetButton=$('#copy-reset-settings');
  const play=$('#copy-play'),overlay=$('#copy-overlay'),start=$('#copy-start'),startTap=$('#copy-start-tap'),stop=$('#copy-stop'),status=$('#copy-status'),best=$('#copy-best');
- const host=$('#copy-mascot'),bubble=$('#copy-bubble'),dots=$('#copy-dots'),say=$('#copy-say'),seen=$('#copy-seen'),bar=$('#copy-timer'),pad=$('#copy-pad');
- const settings=[brand,color,speed,resetButton];
+ const phase=$('#copy-phase'),card=$('#copy-card'),dots=$('#copy-dots'),seen=$('#copy-seen'),bar=$('#copy-timer'),pad=$('#copy-pad'),compare=$('#copy-compare');
+ const settings=[brand,color,speed,duration,resetButton];
  const fill=(text,values)=>Object.entries(values).reduce((out,[key,value])=>out.replaceAll('{'+key+'}',value),t(text));
- const setMood=overlayMascot(overlay);
  const video=document.createElement('video');video.className='copy-video';video.muted=true;video.playsInline=true;video.setAttribute('aria-hidden','true');
  play.prepend(video);
- let state='ready',mode='tap',stream=null,landmarker=null,loop=0,run=0,timers=[];
- let seq=[],step=0,round=0,score=0,lives=LIVES,bestScore=0,stepDeadline=0,last=null,cand=null,candSince=0,lastSeen=0;
+ let state='ready',mode='tap',stream=null,landmarker=null,loop=0,run=0,timers=[],clock=0;
+ let seq=[],step=0,round=0,cleared=0,score=0,bestScore=0,total=60,remaining=60,deadline=0,last=null,cand=null,candSince=0,lastSeen=0;
 
  const rules=()=>SPEEDS[speed.value]||SPEEDS.normal;
  const later=(fn,ms)=>{const id=run;timers.push(setTimeout(()=>{if(id===run)fn();},ms));};
  const clearTimers=()=>{timers.forEach(clearTimeout);timers=[];};
- function face(mood){host.innerHTML=mascot(mood,'copy-mascot-svg');}
  function preview(){$('#copy-brand-preview').textContent=brand.value.trim()||t('Your brand');stage.dataset.color=color.value;}
- function hud(){$('#copy-round').textContent=Math.max(1,round);$('#copy-score').textContent=score;$('#copy-lives').textContent=lives;}
+ function hud(){
+  $('#copy-round').textContent=Math.max(1,round);$('#copy-score').textContent=score;$('#copy-time').textContent=Math.ceil(remaining);
+  const playing=state!=='ready'&&state!=='result'&&state!=='loading';lowTime($('#copy-time'),playing?Math.ceil(remaining):0);
+  bar.style.width=(playing?remaining/total*100:0)+'%';
+ }
  function setState(next){
   state=next;stage.dataset.state=next;const busy=next!=='ready'&&next!=='result';
   settings.forEach(control=>control.disabled=busy);stop.disabled=!busy;start.disabled=startTap.disabled=next==='loading';
   pad.querySelectorAll('button').forEach(button=>button.disabled=next!=='input'||!rules().signs.includes(button.dataset.sign));
  }
+ // The label above the card: what the player should do right now.
+ function setPhase(kind,text){phase.dataset.phase=kind;phase.textContent=text;}
  function drawDots(active=-1){
   dots.replaceChildren(...seq.map((_,i)=>{const dot=document.createElement('i');if(state==='input'&&i<step)dot.className='is-done';if(i===active)dot.className='is-active';return dot;}));
  }
- function showSign(sign){bubble.innerHTML=sign?handIcon(sign):'';bubble.hidden=!sign;if(sign)bubble.setAttribute('aria-label',t(SIGN_NAMES[sign]));}
- function timerBar(seconds){bar.style.transition='none';bar.style.width='100%';void bar.offsetWidth;bar.style.transition=`width ${seconds}s linear`;bar.style.width='0%';}
+ function showCard(sign,kind=''){card.dataset.kind=kind;card.innerHTML=sign?handIcon(sign):'<span>?</span>';card.setAttribute('aria-label',sign?t(SIGN_NAMES[sign]):'');if(sign){card.classList.remove('is-new');void card.offsetWidth;card.classList.add('is-new');}}
 
- // The mascot plays the whole row, one sign at a time.
+ // Show the whole row, one sign at a time.
  function demo(){
-  setState('show');face('ready');step=0;cand=null;last=null;bar.style.transition='none';bar.style.width='0%';
-  say.textContent=fill('Watch: {n} signs',{n:seq.length});status.textContent=fill('Round {n}: watch the mascot, then copy {count} signs in order.',{n:round,count:seq.length});
+  setState('show');step=0;cand=null;last=null;showCard(null,'wait');drawDots();
+  setPhase('watch',fill('Watch: {n} signs',{n:seq.length}));
+  status.textContent=fill('Round {n}: watch, then copy {count} signs in order.',{n:round,count:seq.length});
   const {show}=rules();
-  seq.forEach((sign,i)=>{later(()=>{showSign(sign);drawDots(i);sound.play('tick');},400+i*show);later(()=>showSign(null),400+i*show+show-180);});
-  later(yourTurn,400+seq.length*show+150);
+  seq.forEach((sign,i)=>{later(()=>{showCard(sign,'show');drawDots(i);setPhase('watch',fill('Watch: sign {i} of {n}',{i:i+1,n:seq.length}));sound.play('tick');},350+i*show);later(()=>showCard(null,'wait'),350+i*show+show-170);});
+  later(yourTurn,350+seq.length*show+120);
  }
  function yourTurn(){
-  setState('input');step=0;face('wow');showSign(null);drawDots();
+  setState('input');step=0;showCard(null,'turn');drawDots();
   // A sign still held from before the turn only counts once the hand changes (unless it is already the right one).
   last=cand!==seq[0]?cand:null;
+  turnLabel();
   if(mode==='tap')pad.querySelector('button:not(:disabled)')?.focus({preventScroll:true});
-  say.textContent=mode==='hand'?t('Your turn! Show the signs to the camera.'):t('Your turn! Tap the signs in order.');
-  status.textContent=fill('Your turn: sign {i} of {n}.',{i:1,n:seq.length});
-  nextStep();
  }
- function nextStep(){stepDeadline=performance.now()+rules().answer*1000;timerBar(rules().answer);}
+ function turnLabel(){
+  setPhase('turn',fill('Your turn: sign {i} of {n}',{i:step+1,n:seq.length}));
+  status.textContent=mode==='hand'?t('Your turn! Show the signs to the camera.'):t('Your turn! Tap the signs in order.');
+ }
  function answer(sign){
   if(state!=='input')return;
-  demoStarted('copy-me');
-  if(sign===seq[step]){
-   step++;score+=10;last=sign;pop(play,play.clientWidth/2,play.clientHeight*.42,'+10');sound.play('good');showSign(sign);later(()=>{if(state==='input')showSign(null);},350);
-   drawDots();hud();
-   if(step>=seq.length){
-    score+=20;hud();setState('between');face('happy');bar.style.transition='none';bar.style.width='0%';
-    say.textContent=fill('Round {n} clear! +20',{n:round});sound.play('win');if(round%3===0)confetti(stage,30);
-    later(()=>{round++;seq.push(pick(rules().signs.filter(s=>s!==seq.at(-1))));hud();demo();},1200);
-   }else{status.textContent=fill('Your turn: sign {i} of {n}.',{i:step+1,n:seq.length});nextStep();}
-  }else miss(fill('That was {wrong}. The mascot showed {right}.',{wrong:t(SIGN_NAMES[sign]),right:t(SIGN_NAMES[seq[step]])}),sign);
+  if(sign!==seq[step]){wrong(sign);return;}
+  step++;score+=10;last=sign;showCard(sign,'right');pop(play,play.clientWidth/2,play.clientHeight*.4,'+10');sound.play('good');drawDots();hud();
+  if(step>=seq.length){
+   score+=20;cleared++;hud();setState('between');setPhase('clear',fill('Round {n} clear! +20',{n:round}));sound.play('win');if(cleared%3===0)confetti(stage,30);
+   later(()=>{round++;seq.push(pick(rules().signs.filter(s=>s!==seq.at(-1))));hud();demo();},1100);
+  }else{turnLabel();later(()=>{if(state==='input')showCard(null,'turn');},400);}
  }
- function miss(message,sign=null){
-  lives--;hud();setState('between');face('sad');shake(play);sound.play('bad');bar.style.transition='none';bar.style.width='0%';
-  showSign(seq[step]);say.textContent=message;status.textContent=message;last=sign;
-  if(lives<=0)later(finish,1600);
-  else later(()=>{say.textContent=t('Watch again.');demo();},1700);
+ function wrong(sign){
+  sound.play('bad');
+  finish('wrong',sign,seq[step]);
  }
 
  // ---- Camera ----
@@ -118,20 +118,17 @@ export function setupCopyMe(t){
   seen.hidden=state==='ready'||state==='result';
   seen.innerHTML=sign?handIcon(sign,'copy-seen-hand'):`<span>${now-lastSeen>1200?t('Show your hand'):'?'}</span>`;
   if(state!=='input')return;
-  if(now>stepDeadline){miss(t('Time is up for that sign.'));return;}
   if(sign!==cand){cand=sign;candSince=now;return;}
   if(!sign||sign===last)return;
   const held=now-candSince;
-  if(sign===seq[step]&&held>=HOLD)answer(sign);
-  else if(sign!==seq[step]&&held>=WRONG_HOLD)answer(sign);
+  if(sign===seq[step]?held>=HOLD:held>=WRONG_HOLD)answer(sign);
  }
- function tick(){if(state==='input'&&mode==='tap'&&performance.now()>stepDeadline)miss(t('Time is up for that sign.'));}
- setInterval(tick,200);
+ function runClock(){clearInterval(clock);clock=setInterval(()=>{remaining=Math.max(0,(deadline-performance.now())/1000);hud();if(remaining<=0)finish('time');},100);}
 
  async function begin(choice){
-  run++;clearTimers();mode=choice;let fallback='';
+  run++;clearTimers();clearInterval(clock);mode=choice;let fallback='';
   if(choice==='hand'){
-   setState('loading');$('#copy-result').textContent=t('Starting the camera…');$('#copy-result-copy').textContent=t('Allow camera access when your browser asks.');best.hidden=true;
+   setState('loading');overlay.dataset.result='';compare.hidden=true;$('#copy-result').textContent=t('Starting the camera…');$('#copy-result-copy').textContent=t('Allow camera access when your browser asks.');best.hidden=true;
    const id=run;
    try{
     stream=await openCamera(video,[640,480]);
@@ -142,25 +139,32 @@ export function setupCopyMe(t){
    if(id!==run){stopCamera();return;}
   }
   demoStarted('copy-me');
-  score=0;lives=LIVES;round=1;seq=[];const signs=rules().signs;
+  score=0;round=1;cleared=0;seq=[];const signs=rules().signs;
   for(let i=0;i<START_LENGTH;i++)seq.push(pick(signs.filter(s=>s!==seq.at(-1))));
-  overlay.hidden=true;hud();demo();
+  total=remaining=Number(duration.value);overlay.hidden=true;setState('show');deadline=performance.now()+total*1000;runClock();hud();demo();
   if(fallback)status.textContent=fallback+' '+t('Playing by tapping for now.');
  }
  function stopCamera(){cancelAnimationFrame(loop);loop=0;closeCamera(video,stream);stream=null;play.classList.remove('is-camera');seen.hidden=true;}
- function finish(){
-  run++;clearTimers();stopCamera();setState('result');overlay.hidden=false;showSign(null);bar.style.width='0%';
-  bestScore=Math.max(bestScore,score);const longest=Math.max(0,seq.length-1);
-  const good=longest>=4;setMood(good?'happy':'sad');if(good){confetti(stage);sound.play('win');}else sound.play('lose');
-  $('#copy-result').textContent=fill('{score} points',{score});
-  $('#copy-result-copy').textContent=fill('Longest row remembered: {n} signs',{n:longest});
+ // reason: 'wrong' (shows the sign given and the right one) or 'time'.
+ function finish(reason,given,right){
+  run++;clearTimers();clearInterval(clock);stopCamera();setState('result');overlay.hidden=false;overlay.dataset.result=reason;
+  showCard(null,'wait');setPhase(reason==='wrong'?'wrong':'over',reason==='wrong'?t('Wrong sign! Start over'):t('Time is up!'));
+  bestScore=Math.max(bestScore,score);if(reason==='time'&&cleared>=3){confetti(stage);sound.play('win');}else if(reason==='time')sound.play('lose');
+  $('#copy-result').textContent=reason==='wrong'?t('Wrong sign! Start over'):t('Time is up!');
+  if(reason==='wrong'){
+   compare.hidden=false;
+   compare.innerHTML=`<figure class="is-wrong">${handIcon(given,'copy-compare-hand')}<figcaption>${t('You did')}<strong>${t(SIGN_NAMES[given])}</strong></figcaption></figure><figure class="is-right">${handIcon(right,'copy-compare-hand')}<figcaption>${t('The right sign')}<strong>${t(SIGN_NAMES[right])}</strong></figcaption></figure>`;
+  }else compare.hidden=true;
+  $('#copy-result-copy').textContent=fill('{score} points · {rounds} rounds cleared',{score,rounds:cleared});
   best.textContent=fill('Best this visit: {best}',{best:bestScore});best.hidden=false;
-  start.textContent=t('Play again with your hand');startTap.textContent=t('Play again by tapping');status.textContent=fill('Game over: {score} points.',{score});
+  start.textContent=t('Start over with your hand');startTap.textContent=t('Start over by tapping');
+  status.textContent=reason==='wrong'?fill('Wrong sign: you did {wrong}, the right sign was {right}. The game starts over.',{wrong:t(SIGN_NAMES[given]),right:t(SIGN_NAMES[right])}):fill('Time is up: {score} points.',{score});
+  hud();
  }
  function reset(message){
-  run++;clearTimers();stopCamera();score=0;round=0;lives=LIVES;seq=[];setState('ready');overlay.hidden=false;setMood('ready');best.hidden=true;face('ready');showSign(null);drawDots();
-  bar.style.transition='none';bar.style.width='0%';say.textContent='';
-  $('#copy-result').textContent=t('Can you copy me?');$('#copy-result-copy').textContent=t('Watch the mascot’s hand signs, then copy them in the same order. Each round adds one more.');
+  run++;clearTimers();clearInterval(clock);stopCamera();score=0;round=0;cleared=0;seq=[];total=remaining=Number(duration.value);setState('ready');overlay.hidden=false;overlay.dataset.result='';compare.hidden=true;best.hidden=true;showCard(null,'wait');drawDots();
+  setPhase('ready',t('Ready'));
+  $('#copy-result').textContent=t('Can you copy the signs?');$('#copy-result-copy').textContent=t('Watch the hand signs, then copy them in the same order. Each round adds one more. One wrong sign and you start over.');
   start.textContent=t('Play with your hand (camera)');startTap.textContent=t('Play by tapping');hud();if(message)status.textContent=message;
  }
 
@@ -169,8 +173,10 @@ export function setupCopyMe(t){
  start.addEventListener('click',()=>begin('hand'));
  startTap.addEventListener('click',()=>begin('tap'));
  stop.addEventListener('click',()=>reset(t('Game ended. You can change the settings now.')));
+ document.addEventListener('visibilitychange',()=>{if(state==='ready'||state==='result'||state==='loading')return;if(document.hidden)clearInterval(clock);else{deadline=performance.now()+remaining*1000;runClock();}});
  [brand,color].forEach(control=>control.addEventListener('input',preview));
+ duration.addEventListener('change',()=>{total=remaining=Number(duration.value);hud();});
  speed.addEventListener('change',()=>pad.querySelectorAll('button').forEach(button=>button.hidden=!rules().signs.includes(button.dataset.sign)));
- resetButton.addEventListener('click',()=>{brand.value='';color.value='violet';speed.value='normal';speed.dispatchEvent(new Event('change'));preview();reset();});
+ resetButton.addEventListener('click',()=>{brand.value='';color.value='violet';speed.value='normal';duration.value='60';speed.dispatchEvent(new Event('change'));preview();reset();});
  preview();reset();speed.dispatchEvent(new Event('change'));
 }
