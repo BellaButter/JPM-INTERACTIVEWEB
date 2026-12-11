@@ -1,9 +1,10 @@
 import { demoStarted } from './demo-measurement.js';
-import {pop,confetti,sound,lowTime} from './game-kit.js';
+import {pop,shake,confetti,sound,lowTime} from './game-kit.js';
 import {openCamera,closeCamera,loadTracker,cameraMessage} from './camera-kit.js';
 // Copy Me (owner pick 2026-12-11, draft; rules revised by the owner the same day): the game shows a row of hand signs,
-// the player repeats them in order, and each round adds one sign. One wrong sign ends the game. The clock counts down
-// for the whole game (30/60/90 s). No mascot on this stage: a coloured label says whether to watch, copy, or start over.
+// the player repeats them in order, and each round adds one sign. A wrong sign shows what went wrong, replays the same row
+// and the player copies it again from the first sign; only the clock (30/60/90 s for the whole game) ends the game.
+// No mascot on this stage: a coloured label says whether to watch, copy, or copy again.
 // Camera mode reads the sign with MediaPipe Hand Landmarker on this device; the buttons under the stage (or keys 1-5) always work too.
 const SIGNS=['fist','open','peace','point','thumb'];
 const SIGN_NAMES={fist:'Fist',open:'Open hand',peace:'Peace sign',point:'Point up',thumb:'Thumbs up'};
@@ -15,6 +16,8 @@ const pick=list=>list[Math.floor(Math.random()*list.length)];
 // Drawn hands (right hand, palm towards the viewer) so every sign shares the game kit art style.
 const FINGERS=[[-15,-35],[-4.5,-40],[6,-36],[16,-28]];
 export function handIcon(sign,className='copy-hand'){
+ // Thumbs up is drawn as a sideways fist (fingers rolled across the front, thumb up) so it never looks like "point up".
+ if(sign==='thumb')return `<svg class="${className}" viewBox="-50 -50 100 100" aria-hidden="true" focusable="false"><g fill="#f3e7ff" stroke="#6b52c9" stroke-width="3" stroke-linejoin="round"><rect x="-9" y="-44" width="17" height="44" rx="8.5"/><rect x="-16" y="-8" width="44" height="46" rx="12"/><rect x="-30" y="-6" width="36" height="11" rx="5.5"/><rect x="-30" y="5" width="36" height="11" rx="5.5"/><rect x="-28" y="16" width="34" height="11" rx="5.5"/><rect x="-24" y="27" width="30" height="10" rx="5"/></g></svg>`;
  const up={open:[1,1,1,1],peace:[1,1,0,0],point:[1,0,0,0]}[sign]||[0,0,0,0];
  const fingers=FINGERS.map(([x,top],i)=>up[i]?`<rect x="${x-5.5}" y="${top}" width="11" height="${-top+6}" rx="5.5"/>`:`<rect x="${x-5.5}" y="-14" width="11" height="18" rx="5.5"/>`).join('');
  const thumb=sign==='open'?'<rect x="-5.5" y="-30" width="11" height="32" rx="5.5" transform="translate(-21 16) rotate(-38)"/>'
@@ -51,7 +54,7 @@ export function setupCopyMe(t){
  const video=document.createElement('video');video.className='copy-video';video.muted=true;video.playsInline=true;video.setAttribute('aria-hidden','true');
  play.prepend(video);
  let state='ready',mode='tap',stream=null,landmarker=null,loop=0,run=0,timers=[],clock=0;
- let seq=[],step=0,round=0,cleared=0,score=0,bestScore=0,total=60,remaining=60,deadline=0,last=null,cand=null,candSince=0,lastSeen=0;
+ let seq=[],step=0,round=0,cleared=0,misses=0,score=0,bestScore=0,total=60,remaining=60,deadline=0,last=null,cand=null,candSince=0,lastSeen=0;
 
  const rules=()=>SPEEDS[speed.value]||SPEEDS.normal;
  const later=(fn,ms)=>{const id=run;timers.push(setTimeout(()=>{if(id===run)fn();},ms));};
@@ -103,9 +106,14 @@ export function setupCopyMe(t){
    later(()=>{round++;seq.push(pick(rules().signs.filter(s=>s!==seq.at(-1))));hud();demo();},1100);
   }else{turnLabel();later(()=>{if(state==='input')showCard(null,'turn');},400);}
  }
+ // A wrong sign: show it next to the right one, then replay the same row and copy it again from the first sign.
  function wrong(sign){
-  sound.play('bad');
-  finish('wrong',sign,seq[step]);
+  const right=seq[step];misses++;setState('between');sound.play('bad');shake(play);
+  setPhase('wrong',t('Wrong sign! Copy again from the start'));card.hidden=true;dots.hidden=true;
+  compare.hidden=false;
+  compare.innerHTML=`<figure class="is-wrong">${handIcon(sign,'copy-compare-hand')}<figcaption>${t('You did')}<strong>${t(SIGN_NAMES[sign])}</strong></figcaption></figure><figure class="is-right">${handIcon(right,'copy-compare-hand')}<figcaption>${t('The right sign')}<strong>${t(SIGN_NAMES[right])}</strong></figcaption></figure>`;
+  status.textContent=fill('Wrong sign: you did {wrong}, the right sign was {right}. Watch the row again and copy it from the start.',{wrong:t(SIGN_NAMES[sign]),right:t(SIGN_NAMES[right])});
+  later(()=>{compare.hidden=true;card.hidden=false;dots.hidden=false;demo();},2200);
  }
 
  // ---- Camera ----
@@ -123,12 +131,12 @@ export function setupCopyMe(t){
   const held=now-candSince;
   if(sign===seq[step]?held>=HOLD:held>=WRONG_HOLD)answer(sign);
  }
- function runClock(){clearInterval(clock);clock=setInterval(()=>{remaining=Math.max(0,(deadline-performance.now())/1000);hud();if(remaining<=0)finish('time');},100);}
+ function runClock(){clearInterval(clock);clock=setInterval(()=>{remaining=Math.max(0,(deadline-performance.now())/1000);hud();if(remaining<=0)finish();},100);}
 
  async function begin(choice){
   run++;clearTimers();clearInterval(clock);mode=choice;let fallback='';
   if(choice==='hand'){
-   setState('loading');overlay.dataset.result='';compare.hidden=true;$('#copy-result').textContent=t('Starting the camera…');$('#copy-result-copy').textContent=t('Allow camera access when your browser asks.');best.hidden=true;
+   setState('loading');compare.hidden=true;$('#copy-result').textContent=t('Starting the camera…');$('#copy-result-copy').textContent=t('Allow camera access when your browser asks.');best.hidden=true;
    const id=run;
    try{
     stream=await openCamera(video,[640,480]);
@@ -139,36 +147,32 @@ export function setupCopyMe(t){
    if(id!==run){stopCamera();return;}
   }
   demoStarted('copy-me');
-  score=0;round=1;cleared=0;seq=[];const signs=rules().signs;
+  score=0;round=1;cleared=0;misses=0;seq=[];const signs=rules().signs;
   for(let i=0;i<START_LENGTH;i++)seq.push(pick(signs.filter(s=>s!==seq.at(-1))));
   total=remaining=Number(duration.value);overlay.hidden=true;setState('show');deadline=performance.now()+total*1000;runClock();hud();demo();
   if(fallback)status.textContent=fallback+' '+t('Playing by tapping for now.');
  }
  function stopCamera(){cancelAnimationFrame(loop);loop=0;closeCamera(video,stream);stream=null;play.classList.remove('is-camera');seen.hidden=true;}
- // reason: 'wrong' (shows the sign given and the right one) or 'time'.
- function finish(reason,given,right){
-  run++;clearTimers();clearInterval(clock);stopCamera();setState('result');overlay.hidden=false;overlay.dataset.result=reason;
-  showCard(null,'wait');setPhase(reason==='wrong'?'wrong':'over',reason==='wrong'?t('Wrong sign! Start over'):t('Time is up!'));
-  bestScore=Math.max(bestScore,score);if(reason==='time'&&cleared>=3){confetti(stage);sound.play('win');}else if(reason==='time')sound.play('lose');
-  $('#copy-result').textContent=reason==='wrong'?t('Wrong sign! Start over'):t('Time is up!');
-  if(reason==='wrong'){
-   compare.hidden=false;
-   compare.innerHTML=`<figure class="is-wrong">${handIcon(given,'copy-compare-hand')}<figcaption>${t('You did')}<strong>${t(SIGN_NAMES[given])}</strong></figcaption></figure><figure class="is-right">${handIcon(right,'copy-compare-hand')}<figcaption>${t('The right sign')}<strong>${t(SIGN_NAMES[right])}</strong></figcaption></figure>`;
-  }else compare.hidden=true;
-  $('#copy-result-copy').textContent=fill('{score} points · {rounds} rounds cleared',{score,rounds:cleared});
+ // The game ends only when the clock runs out.
+ function finish(){
+  run++;clearTimers();clearInterval(clock);stopCamera();setState('result');overlay.hidden=false;compare.hidden=true;card.hidden=false;dots.hidden=false;
+  showCard(null,'wait');setPhase('over',t('Time is up!'));
+  bestScore=Math.max(bestScore,score);if(cleared>=3){confetti(stage);sound.play('win');}else sound.play('lose');
+  $('#copy-result').textContent=t('Time is up!');
+  $('#copy-result-copy').textContent=fill('{score} points · {rounds} rounds cleared · {misses} wrong signs',{score,rounds:cleared,misses});
   best.textContent=fill('Best this visit: {best}',{best:bestScore});best.hidden=false;
-  start.textContent=t('Start over with your hand');startTap.textContent=t('Start over by tapping');
-  status.textContent=reason==='wrong'?fill('Wrong sign: you did {wrong}, the right sign was {right}. The game starts over.',{wrong:t(SIGN_NAMES[given]),right:t(SIGN_NAMES[right])}):fill('Time is up: {score} points.',{score});
+  start.textContent=t('Play again with your hand');startTap.textContent=t('Play again by tapping');
+  status.textContent=fill('Time is up: {score} points.',{score});
   hud();
  }
  function reset(message){
-  run++;clearTimers();clearInterval(clock);stopCamera();score=0;round=0;cleared=0;seq=[];total=remaining=Number(duration.value);setState('ready');overlay.hidden=false;overlay.dataset.result='';compare.hidden=true;best.hidden=true;showCard(null,'wait');drawDots();
+  run++;clearTimers();clearInterval(clock);stopCamera();score=0;round=0;cleared=0;seq=[];total=remaining=Number(duration.value);setState('ready');overlay.hidden=false;compare.hidden=true;card.hidden=false;dots.hidden=false;best.hidden=true;showCard(null,'wait');drawDots();
   setPhase('ready',t('Ready'));
-  $('#copy-result').textContent=t('Can you copy the signs?');$('#copy-result-copy').textContent=t('Watch the hand signs, then copy them in the same order. Each round adds one more. One wrong sign and you start over.');
+  $('#copy-result').textContent=t('Can you copy the signs?');$('#copy-result-copy').textContent=t('Watch the hand signs, then copy them in the same order. Each round adds one more. Get one wrong and you copy the row again from the start.');
   start.textContent=t('Play with your hand (camera)');startTap.textContent=t('Play by tapping');hud();if(message)status.textContent=message;
  }
 
- pad.replaceChildren(...SIGNS.map((sign,i)=>{const button=document.createElement('button');button.type='button';button.className='copy-pad-key';button.dataset.sign=sign;button.innerHTML=handIcon(sign,'copy-pad-hand')+`<span>${i+1}</span>`;button.setAttribute('aria-label',`${i+1}: ${t(SIGN_NAMES[sign])}`);button.addEventListener('click',()=>answer(sign));return button;}));
+ pad.replaceChildren(...SIGNS.map((sign,i)=>{const button=document.createElement('button');button.type='button';button.className='copy-pad-key';button.dataset.sign=sign;button.innerHTML=handIcon(sign,'copy-pad-hand')+`<span>${i+1}</span><small>${t(SIGN_NAMES[sign])}</small>`;button.setAttribute('aria-label',`${i+1}: ${t(SIGN_NAMES[sign])}`);button.addEventListener('click',()=>answer(sign));return button;}));
  stage.addEventListener('keydown',event=>{const sign=SIGNS[Number(event.key)-1];if(sign&&state==='input'&&rules().signs.includes(sign)){event.preventDefault();answer(sign);}});
  start.addEventListener('click',()=>begin('hand'));
  startTap.addEventListener('click',()=>begin('tap'));

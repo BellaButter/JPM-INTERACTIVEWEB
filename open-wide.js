@@ -41,7 +41,7 @@ export function setupOpenWide(t){
   const el=document.createElement('span');el.className='wide-item'+(kind==='bomb'?' is-bomb':'');el.innerHTML=icon(kind,'wide-item-svg');
   board.append(el);
   const W=board.clientWidth,H=board.clientHeight,target=.12+Math.random()*.76,time=1.1+Math.random()*.5;
-  items.push({el,kind,x:W*.5,y:H*.16,vx:(target-.5)*W/time,vy:-H*(.25+Math.random()*.25),spin:(Math.random()-.5)*360,angle:0,size:Math.max(44,W*.085)});
+  items.push({el,kind,x:W*.5,y:H*.16,vx:(target-.5)*W/time,vy:-H*(.05+Math.random()*.15),spin:(Math.random()-.5)*360,angle:0,size:Math.max(44,W*.085)});
   thrower.classList.remove('is-toss');void thrower.offsetWidth;thrower.classList.add('is-toss');
  }
  function remove(item){item.el.remove();items=items.filter(other=>other!==item);}
@@ -65,6 +65,10 @@ export function setupOpenWide(t){
   const H=board.clientHeight,g=rules().gravity*H;
   for(const item of [...items]){
    item.vy+=g*dt;item.x+=item.vx*dt;item.y+=item.vy*dt;item.angle+=item.spin*dt;
+   // Snacks bounce off the sides and the top, so every one stays on screen until it falls out at the bottom.
+   const half=item.size/2,W=board.clientWidth;
+   if(item.x<half){item.x=half;item.vx=Math.abs(item.vx)*.8;}else if(item.x>W-half){item.x=W-half;item.vx=-Math.abs(item.vx)*.8;}
+   if(item.y<half){item.y=half;item.vy=Math.abs(item.vy);}
    if(item.y-item.size>H){remove(item);continue;}
    item.el.style.width=item.el.style.height=item.size+'px';
    item.el.style.transform=`translate(${item.x-item.size/2}px,${item.y-item.size/2}px) rotate(${item.angle}deg)`;

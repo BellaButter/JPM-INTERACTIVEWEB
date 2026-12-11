@@ -1748,23 +1748,24 @@ html[lang="th"] .service-hero h1 { font-size: clamp(32px, 3.8vw, 52px); line-hei
 .copy-play:has(> .custom-game-overlay:not([hidden])) { height: auto; min-height: 320px; padding: 0; }
 .copy-play:has(> .custom-game-overlay:not([hidden])) > :not(.custom-game-overlay) { display: none; }
 .copy-play > .custom-game-overlay:not([hidden]) { position: relative; inset: auto; width: 100%; min-height: 320px; box-sizing: border-box; padding: 22px 16px; }
-.copy-play .custom-game-overlay[data-result="wrong"] { background: radial-gradient(ellipse at top, #7a1f35f2, #101522f5); }
-.copy-play .custom-game-overlay[data-result="wrong"] h4 { color: #ffd6de; font-size: 28px; }
 .copy-compare { display: flex; justify-content: center; gap: 14px; margin: 4px 0 10px; }
 .copy-compare[hidden] { display: none; }
+.copy-compare:not([hidden]) { position: relative; z-index: 1; animation: copy-pop .25s cubic-bezier(.3,1.6,.5,1); }
+.copy-card[hidden], .copy-dots[hidden] { display: none; }
 .copy-compare figure { display: grid; justify-items: center; gap: 4px; margin: 0; padding: 10px 12px; border-radius: 16px; background: #fff; border: 3px solid; }
 .copy-compare .is-wrong { border-color: #ff4d6d; }
 .copy-compare .is-right { border-color: #3ddc84; }
-.copy-compare-hand { width: 64px; height: 64px; }
+.copy-compare-hand { width: 84px; height: 84px; }
 .copy-compare figcaption { display: grid; font-size: 14px; color: #555a70; }
 .copy-compare figcaption strong { font-size: 15px; color: #16161c; }
 .copy-pad { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
-.copy-pad-key { position: relative; display: grid; place-items: center; min-width: 0; height: 74px; padding: 4px; border: 1px solid #ffffff33; border-radius: 14px; background: #ffffff14; cursor: pointer; touch-action: manipulation; }
+.copy-pad-key { position: relative; display: grid; place-items: center; align-content: center; gap: 2px; min-width: 0; min-height: 96px; padding: 6px 4px; border: 1px solid #ffffff33; border-radius: 14px; background: #ffffff14; cursor: pointer; touch-action: manipulation; }
 .copy-pad-key[hidden] { display: none; }
 .copy-pad-key:not(:disabled):hover { background: #ffffff26; }
 .copy-pad-key:disabled { opacity: .45; cursor: default; }
 .copy-pad-key:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .copy-pad-hand { width: 52px; height: 52px; }
+.copy-pad-key small { font-size: 14px; line-height: 1.25; color: #fff; text-align: center; }
 .copy-pad-key span { position: absolute; top: 4px; left: 8px; font-size: 13px; font-weight: 700; color: #d9dbef; }
 .copy-stage[data-state="input"] .copy-pad-key:not(:disabled) { border-color: #ffffff80; }
 @keyframes copy-pop { from { scale: .4; opacity: 0; } }
@@ -1774,7 +1775,7 @@ html[lang="th"] .service-hero h1 { font-size: clamp(32px, 3.8vw, 52px); line-hei
   .copy-hand { width: 96px; height: 96px; }
   .copy-phase { font-size: 16px; }
   .copy-pad { gap: 6px; }
-  .copy-pad-key { height: 62px; }
+  .copy-pad-key { min-height: 88px; }
   .copy-pad-hand { width: 42px; height: 42px; }
 }
 @media (prefers-reduced-motion: reduce) { .copy-card.is-new { animation: none; } }

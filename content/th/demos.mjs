@@ -441,5 +441,11 @@ export const demoCopy = {
  'Start over with your hand':'เริ่มใหม่ด้วยมือ (เปิดกล้อง)',
  'Start over by tapping':'เริ่มใหม่ด้วยการแตะจอ',
  'Wrong sign: you did {wrong}, the right sign was {right}. The game starts over.':'ผิดท่า: คุณทำ{wrong} แต่ท่าที่ถูกคือ{right} ต้องเริ่มเกมใหม่',
- 'Time is up: {score} points.':'หมดเวลา: {score} คะแนน'
+ 'Time is up: {score} points.':'หมดเวลา: {score} คะแนน',
+ // Copy Me (owner change 2026-12-11): a wrong sign replays the row; only the clock ends the game
+ 'Get a sign wrong and you copy the row again from the first sign. Keep going until the game clock runs out.':'ทำผิดท่าไหน ต้องเริ่มทำตามใหม่ตั้งแต่ท่าแรกของรอบนั้น เล่นต่อได้เรื่อย ๆ จนกว่าจะหมดเวลา',
+ 'Watch the hand signs, then copy them in the same order. Each round adds one more. Get one wrong and you copy the row again from the start.':'ดูท่ามือให้ดี แล้วทำตามให้ถูกลำดับ ทุกรอบจะเพิ่มอีกหนึ่งท่า ถ้าทำผิด ต้องเริ่มทำตามใหม่ตั้งแต่ท่าแรก',
+ 'Wrong sign! Copy again from the start':'ผิดท่า! เริ่มทำตามใหม่ตั้งแต่ท่าแรก',
+ 'Wrong sign: you did {wrong}, the right sign was {right}. Watch the row again and copy it from the start.':'ผิดท่า: คุณทำ{wrong} แต่ท่าที่ถูกคือ{right} ดูท่าอีกรอบ แล้วเริ่มทำตามใหม่ตั้งแต่ท่าแรก',
+ '{score} points · {rounds} rounds cleared · {misses} wrong signs':'{score} คะแนน · ผ่าน {rounds} รอบ · ผิด {misses} ครั้ง'
 };
