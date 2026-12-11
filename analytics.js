@@ -87,7 +87,10 @@
 
   const demos = new Set(['catch-game', 'tap-game', 'memory-match', 'lucky-wheel', 'quick-quiz', 'shape-hunt', 'copy-me', 'open-wide',
     'scratch-reveal', 'product-explorer', 'atmosphere-room', 'sensor-trigger', 'light-canvas']);
+  const playModes = new Set(['camera', 'tap', 'camera_failed']);
   document.addEventListener('jpm:demo-start', event => {
-    if (demos.has(event.detail?.demo_id)) send('demo_start', { demo_id: event.detail.demo_id });
+    if (!demos.has(event.detail?.demo_id)) return;
+    const mode = event.detail.play_mode;
+    send('demo_start', { demo_id: event.detail.demo_id, ...(playModes.has(mode) ? { play_mode: mode } : {}) });
   });
 })();

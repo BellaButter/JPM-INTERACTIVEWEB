@@ -1,4 +1,4 @@
-import { demoStarted } from './demo-measurement.js';
+import { demoStarted } from './demo-measurement.js?v=2';
 import {pop,shake,confetti,sound,lowTime} from './game-kit.js';
 import {openCamera,closeCamera,loadTracker,cameraMessage} from './camera-kit.js';
 // Copy Me (owner pick 2026-12-11, draft; rules revised by the owner the same day): the game shows a row of hand signs,
@@ -146,7 +146,7 @@ export function setupCopyMe(t){
    }catch(error){stopCamera();mode='tap';fallback=cameraMessage(error,t);}
    if(id!==run){stopCamera();return;}
   }
-  demoStarted('copy-me');
+  demoStarted('copy-me',{play_mode:fallback?'camera_failed':mode==='tap'?'tap':'camera'});
   score=0;round=1;cleared=0;misses=0;seq=[];const signs=rules().signs;
   for(let i=0;i<START_LENGTH;i++)seq.push(pick(signs.filter(s=>s!==seq.at(-1))));
   total=remaining=Number(duration.value);overlay.hidden=true;setState('show');deadline=performance.now()+total*1000;runClock();hud();demo();

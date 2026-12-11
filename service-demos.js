@@ -5,9 +5,9 @@ import { setupRFIDDemo } from './rfid-demo.js?v=2';
 import { setupImmersiveRoom } from './immersive-demo.js?v=2';
 import { setupLuckyWheel } from './lucky-wheel.js?v=2';
 import { setupQuizGame } from './quiz-game.js?v=2';
-import { setupShapeHunt } from './shape-hunt.js?v=1';
-import { setupCopyMe } from './copy-me.js?v=1';
-import { setupOpenWide } from './open-wide.js?v=2';
+import { setupShapeHunt } from './shape-hunt.js?v=2';
+import { setupCopyMe } from './copy-me.js?v=2';
+import { setupOpenWide } from './open-wide.js?v=3';
 const t=text=>window.JPMI18n?.t(text)??text;
 function select(group,active){document.querySelectorAll(group).forEach(button=>{const on=button===active;button.classList.toggle('active',on);button.setAttribute('aria-pressed',String(on));});}
 

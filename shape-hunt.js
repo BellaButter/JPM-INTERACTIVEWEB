@@ -1,4 +1,4 @@
-import { demoStarted } from './demo-measurement.js';
+import { demoStarted } from './demo-measurement.js?v=2';
 import {overlayMascot,pop,shake,confetti,lowTime,sound} from './game-kit.js';
 // Shape Hunt (owner idea 2026-11-24): "Tap every pink circle" among look-alikes. Each board has a few targets;
 // clearing them all gives a bonus and deals a new board. +10 per right shape, +20 per cleared board, -5 per wrong tap
@@ -163,7 +163,6 @@ export function setupShapeHunt(t){
   start.textContent=t('Play again with your hand');startTap.textContent=t('Play again by tapping');status.textContent=fill('Round over: {score} points.',{score});
  }
  async function begin(choice){
-  demoStarted('shape-hunt');
   clearTimeout(nextBoard);play=choice;let fallback='';
   if(choice==='hand'){
    setState('loading');$('#shape-result').textContent=t('Starting the camera…');$('#shape-result-copy').textContent=t('Allow camera access when your browser asks.');best.hidden=true;
@@ -177,6 +176,7 @@ export function setupShapeHunt(t){
    }
    if(state!=='loading'){closeCamera();return;}
   }
+  demoStarted('shape-hunt',{play_mode:fallback?'camera_failed':play==='tap'?'tap':'camera'});
   score=0;boards=0;wrong=0;boardNumber=0;remaining=Number(duration.value);overlay.hidden=true;setState('playing');
   deal();deadline=performance.now()+remaining*1000;run();
   if(play==='tap'){board.querySelector('.shape-item')?.focus({preventScroll:true});if(fallback)status.textContent=fallback+' '+t('Playing by tapping for now.');}

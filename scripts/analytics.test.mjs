@@ -66,8 +66,8 @@ test('shared shell includes analytics once on release EN/TH pages, absent on pre
       const expected = origin === 'https://www.jpmmediaspace.com' ? 1 : 0;
       for (const html of [en, th]) assert.equal((html.match(/analytics\.js/g) || []).length, expected);
       if (expected) {
-        assert(en.includes('src="../analytics.js?v=5" defer'));
-        assert(th.includes('src="../../analytics.js?v=5" defer'));
+        assert(en.includes('src="../analytics.js?v=6" defer'));
+        assert(th.includes('src="../../analytics.js?v=6" defer'));
       }
     }
   } finally {
@@ -178,6 +178,14 @@ test('demo IDs are allowlisted and player details are never forwarded', () => {
   assert.equal(h.events()[0][2].demo_id,'lucky-wheel');
   assert(!JSON.stringify(h.events()).includes('PRIVATE'));
   assert(!JSON.stringify(h.events()).includes('secret'));
+});
+
+test('demo_start keeps only an allowed play_mode', () => {
+  const h = harness();
+  h.fire('jpm:demo-start', {detail:{demo_id:'copy-me', play_mode:'camera_failed'}});
+  h.fire('jpm:demo-start', {detail:{demo_id:'open-wide', play_mode:'anything else'}});
+  assert.equal(h.events()[0][2].play_mode,'camera_failed');
+  assert.equal(h.events()[1][2].play_mode,undefined);
 });
 
 test('demo first use is counted once per page, not again on replay or resume', async () => {

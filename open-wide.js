@@ -1,4 +1,4 @@
-import { demoStarted } from './demo-measurement.js';
+import { demoStarted } from './demo-measurement.js?v=2';
 import {icon,mascot,overlayMascot,pop,shake,confetti,lowTime,sound} from './game-kit.js';
 import {openCamera,closeCamera,loadTracker,cameraMessage,toBox} from './camera-kit.js';
 // Open Wide (owner pick 2026-12-11, draft): the mascot tosses snacks across the screen and the player catches them with their mouth.
@@ -115,7 +115,7 @@ export function setupOpenWide(t){
    }catch(error){stopCamera();mode='tap';fallback=cameraMessage(error,t);}
    if(state!=='loading'){stopCamera();return;}
   }
-  demoStarted('open-wide');
+  demoStarted('open-wide',{play_mode:fallback?'camera_failed':mode==='tap'?'tap':'camera'});
   items.forEach(item=>item.el.remove());items=[];score=0;eaten=0;bombs=0;remaining=Number(duration.value);overlay.hidden=true;setState('playing');setThrower('ready');
   nextSpawn=performance.now()+600;deadline=performance.now()+remaining*1000;run();hud();
   cancelAnimationFrame(loop);lastFrame=0;loop=requestAnimationFrame(frame);
