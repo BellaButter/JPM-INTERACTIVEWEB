@@ -618,7 +618,7 @@ eventGameFaqs.forEach(([q,a],i)=>{ add(q,thaiEventGameFaqs[i][0]); add(a,thaiEve
 [
  ['Interactive game development for booths and events','รับทำเกมอินเทอร์แอคทีฟสำหรับบูธและงานอีเวนต์'],
  ['We design and build games for booths, product launches and brand activations, fitted to your product, your players and the screens you will actually use. Our team takes it from the game concept and prototype to testing before event day.','ออกแบบและพัฒนาเกมสำหรับบูธ งานเปิดตัวสินค้า และกิจกรรมแบรนด์ ปรับเกมให้เข้ากับสินค้า ผู้เล่น และจอที่ใช้จริง ทีมดูแลตั้งแต่คิดรูปแบบเกม ทำต้นแบบ ไปจนถึงทดสอบก่อนวันงาน'],
- ['Interactive game design and development for booths, product launches and brand activations. Try our sample games and send a brief so JPM Media Space can scope your project.','รับออกแบบและพัฒนาเกมอินเทอร์แอคทีฟสำหรับบูธ งานเปิดตัวสินค้า และกิจกรรมแบรนด์ ลองเล่นเกมตัวอย่างและส่งบรีฟเพื่อประเมินขอบเขตงานกับ JPM Media Space'],
+ ['Interactive game design and development for booths, product launches and brand activations. Try our sample games and send a brief so JPM Media Space can scope your project.','รับทำเกมบูธและเกมออกบูธแบบอินเทอร์แอคทีฟ สำหรับงานแสดงสินค้า งานเปิดตัวสินค้า และกิจกรรมแบรนด์ ทดสอบก่อนวันงาน ทีมอยู่หน้างานจนปิดงาน ลองเล่นเกมตัวอย่างแล้วส่งบรีฟให้ JPM Media Space ประเมินงานได้เลย'],
  ['Best for getting product information across. Turn your product’s key points into short questions players race to answer, with a live leaderboard.','เหมาะกับการสื่อสารข้อมูลสินค้า เปลี่ยนจุดเด่นของสินค้าเป็นคำถามสั้น ๆ ให้ผู้เล่นแข่งกันตอบในเวลาจำกัด พร้อมตารางคะแนนในงาน'],
  ['Best for prize giveaways. Set your own prizes and odds, and add a sign-up before each spin if you want a list of visitors.','เหมาะกับกิจกรรมแจกของรางวัล ตั้งรางวัลและโอกาสออกได้เอง และเพิ่มการลงทะเบียนก่อนหมุนได้ ถ้าอยากเก็บรายชื่อผู้ร่วมงาน'],
  ['Best for putting your product images into the game. Players catch your products as they fall and dodge hazards. You can upload your own image in the demo.','เหมาะกับการนำภาพสินค้ามาเป็นส่วนหนึ่งของเกม ผู้เล่นรับสินค้าของแบรนด์ที่ตกลงมาและหลบสิ่งกีดขวาง ลองอัปโหลดภาพของคุณในเดโมได้เลย'],
@@ -636,7 +636,7 @@ eventGameFaqs.forEach(([q,a],i)=>{ add(q,thaiEventGameFaqs[i][0]); add(a,thaiEve
  ['If you liked a game in our Playground, mention it too. We’ll reply with a direction and a scope of work.','ถ้าชอบเกมไหนใน Playground บอกเราด้วย เราจะตอบกลับพร้อมแนวทางและขอบเขตงาน']
 ].forEach(([en,th])=>add(en,th));
 Object.entries({
- 'Interactive Games for Event Booths':'รับทำเกมอินเทอร์แอคทีฟสำหรับบูธงานอีเวนต์',
+ 'Interactive Games for Event Booths':'รับทำเกมบูธ เกมออกบูธอินเทอร์แอคทีฟสำหรับงานอีเวนต์',
  'Interactive Event Games':'รับทำเกมอินเทอร์แอคทีฟ',
  'Booth games people queue to play, designed for your brand. Try a prototype before you decide, tested before show day, with our technical team on site from opening to close.':'เกมบูธที่คนต่อคิวรอเล่น ออกแบบเพื่อแบรนด์คุณ ลอง prototype ก่อนตัดสินใจ ทดสอบก่อนวันงาน และมีทีมเทคนิคอยู่หน้างานตั้งแต่เปิดจนปิด',
  'INTERACTIVE GAME DEVELOPMENT FOR EVENTS':'รับทำเกมอินเทอร์แอคทีฟสำหรับบูธและงานอีเวนต์',
