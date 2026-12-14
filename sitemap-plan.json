@@ -27,6 +27,7 @@
     "playground.html",
     "insights.html",
     "insights-2.html",
+    "insights-3.html",
     "insights/event-booth-games.html",
     "insights/touchscreens-kiosks.html",
     "insights/led-projection-immersive.html",
@@ -52,6 +53,7 @@
     "insights/exhibition-stand-games-thailand.html",
     "insights/booth-activity-ideas.html",
     "insights/catch-game-for-events.html",
+    "insights/led-game-scene.html",
     "partner-with-us.html",
     "contact.html"
   ],
@@ -82,6 +84,7 @@
     "th/playground.html",
     "th/insights.html",
     "th/insights-2.html",
+    "th/insights-3.html",
     "th/insights/event-booth-games.html",
     "th/insights/touchscreens-kiosks.html",
     "th/insights/led-projection-immersive.html",
@@ -107,6 +110,7 @@
     "th/insights/exhibition-stand-games-thailand.html",
     "th/insights/booth-activity-ideas.html",
     "th/insights/catch-game-for-events.html",
+    "th/insights/led-game-scene.html",
     "th/partner-with-us.html",
     "th/contact.html"
   ],

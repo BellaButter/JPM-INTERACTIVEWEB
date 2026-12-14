@@ -75,6 +75,7 @@ Touchscreen applications, digital catalogs, and kiosks for event booths, showroo
 ### [LED, Projection & Immersive Rooms](https://www.jpmmediaspace.com/insights/led-projection-immersive.html)
 Interactive content for LED walls, projection, floors, and immersive rooms, using screens and projectors you already have.
 - [What is an interactive wall (experience wall), and what kind of event suits one?](https://www.jpmmediaspace.com/insights/interactive-wall.html) (2026-11-06): An interactive wall is a large screen or a projection on a wall that responds when people walk past, stand in front of it, or raise a hand. The image moves with them straight away, so people walking past stop to look, and people who stop want to take a photo home. It suits booths that want to stand out in the hall, and permanent spaces such as lobbies and showrooms.
+- [A game set does not have to be built: a set on an LED screen you can re-theme for every event](https://www.jpmmediaspace.com/insights/led-game-scene.html) (2026-12-14): When people say "game set", some picture a set built from wood and props, and some picture a set on a screen that moves. We make the second kind: game sets on LED screens or projection that respond to the players. This article compares the two plainly, so you can see which suits your event.
 
 ### [Sensors & Technology](https://www.jpmmediaspace.com/insights/sensors-technology.html)
 LiDAR, depth cameras, RFID, and NFC: which sensor fits which space, and how movement and objects become content.

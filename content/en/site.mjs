@@ -405,7 +405,21 @@ export const articles = [
   ], faqs: [
     ['Can we use real product images as the items?', 'Yes. Send us your product images and we design them to suit the game.'],
     ['How much space does it need?', 'The touchscreen version only needs room to stand in front of the screen; the motion version needs room to move. Send us your booth plan to check first.']
-  ], readNext: ['touchscreen-vs-motion-games.html', 'Read next: Touchscreen games or motion-sensing games?'], actions: [['Send us your product images', 'contact.html?service=Interactive%20Games'], ['Try other games', 'playground.html', true]] }
+  ], readNext: ['touchscreen-vs-motion-games.html', 'Read next: Touchscreen games or motion-sensing games?'], actions: [['Send us your product images', 'contact.html?service=Interactive%20Games'], ['Try other games', 'playground.html', true]] },
+  // D6 (owner-approved 2026-12-14; examples LAZADA Run and Crowne Plaza at owner request). Cover: placeholder until Mina's image arrives.
+  { slug: 'led-game-scene', title: 'A game set does not have to be built: a set on an LED screen you can re-theme for every event', metaTitle: 'Event Game Sets on LED Screens vs Built Sets: Which Suits Your Event?', description: 'A game set on an LED screen or projection can change theme and respond to players; a built set is something people can touch. Pros, limits, and what to prepare before you choose.', topic: 'led-projection-immersive', category: 'Practical Guides', published: '2026-12-14', updated: '2026-12-14', cover: { image: 'article-cover-placeholder.webp', alt: 'JPM Media Space logo on a white background.' }, summary: 'When people say "game set", some picture a set built from wood and props, and some picture a set on a screen that moves. We make the second kind: game sets on LED screens or projection that respond to the players. This article compares the two plainly, so you can see which suits your event.', status: 'published', readTime: '3 min', sections: [
+    ['A set on screen or a built set', [{ table: { head: ['Point', 'Set on an LED screen or projection', 'Built set'], rows: [
+      ['Responds to players', 'Yes, for example the picture changes with the score', 'Needs extra equipment'],
+      ['Changing the theme', 'Change the content', 'Has to be built again'],
+      ['Touch and photos', 'Looks great, but nothing to touch', 'Can be touched and photographs well'],
+      ['Using it again', 'Keep the files, adjust and reuse', 'Needs storage and transport']
+    ] } }, 'Many events use both together: the built set is the photo spot, and the screen is the part people play.']],
+    ['Which part we make', 'We design and program the game that plays on the screen: the visuals, the sound, and how the set responds to players. LED screens, projectors and built sets are not part of our work; they usually come from the stand builder or the organiser. Tell us the screen size and resolution, and we design the game to fit, then test it on the real screen before the event opens. See our [booth game service](interactive-event-games.html).'],
+    ['Examples from our work', 'The [LAZADA Run Thailand interactive running game](case-studies/lazada-run.html) is a game set on screen that responds to players at an event. The [interactive floor at Crowne Plaza Bangkok Lumpini Park](case-studies/crowne-plaza.html) is an example of a projection on the floor that responds to the people standing on it. You can watch video from both projects on their pages. Read more in [what an interactive wall is](insights/interactive-wall.html).']
+  ], faqs: [
+    ['Does JPM Media Space build physical sets?', 'No. We make the game and the set on screen, and we can work with the stand builder you use.'],
+    ['Do we need to rent the LED screen ourselves?', 'Yes. Screens are not part of our work. Send us the screen specs and we design the game to suit them.']
+  ], readNext: ['interactive-wall.html', 'Read next: What is an interactive wall?'], actions: [['Send us your theme and screen specs', 'contact.html?service=Interactive%20Games'], ['See our work', 'case-studies.html', true]] }
 ];
 
 // Home FAQ (2026-10-26, expanded 2026-10-27). Answers stay within owner-approved facts: package prices,
