@@ -783,6 +783,42 @@ Object.entries({
  "Your next idea.":'ไอเดียใหม่ของคุณ',
  "Our next conversation.":'เริ่มได้แค่ลองคุยกับเรา'
 }).forEach(([en,th])=>add(en,th));
+
+// Privacy policy page (owner request 2026-12-14). Plain Thai, same facts as the English page.
+Object.entries({
+ 'Privacy Policy':'นโยบายความเป็นส่วนตัว',
+ 'How JPM Media Space handles information on this website: website analytics, project enquiries, demo game sign-ups and camera games that run on your own device.':'JPM Media Space ดูแลข้อมูลบนเว็บไซต์นี้อย่างไร ทั้งสถิติการใช้งานเว็บ การส่งบรีฟโครงการ การลงชื่อในเกมเดโม และเกมที่ใช้กล้องซึ่งทำงานบนเครื่องของคุณเอง',
+ 'PRIVACY':'ความเป็นส่วนตัว',
+ 'Privacy policy':'นโยบายความเป็นส่วนตัว',
+ 'This page explains what happens to information on this website, in plain language. It covers www.jpmmediaspace.com only, not the games we build and install at your event.':'หน้านี้อธิบายว่าข้อมูลบนเว็บไซต์นี้ถูกใช้อย่างไร ด้วยภาษาที่เข้าใจง่าย ครอบคลุมเฉพาะ www.jpmmediaspace.com ไม่รวมเกมที่เราสร้างและติดตั้งให้ในงานของคุณ',
+ 'Last updated 14 December 2026.':'ปรับปรุงล่าสุด 14 ธันวาคม 2569',
+ 'Who we are':'เราคือใคร',
+ 'JPM Media Space Co., Ltd., 17th Floor, Room 1702, Serm-Mit Tower, Sukhumvit 21 (Asok), Khlong Toei Nuea, Watthana, Bangkok 10110. For anything about this page or your information, email':'บริษัท เจพีเอ็ม มีเดีย สเปซ จำกัด ชั้น 17 ห้อง 1702 อาคารเสริมมิตร ทาวเวอร์ ซอยสุขุมวิท 21 (อโศก) แขวงคลองเตยเหนือ เขตวัฒนา กรุงเทพฯ 10110 เรื่องใดที่เกี่ยวกับหน้านี้หรือข้อมูลของคุณ ส่งอีเมลมาที่',
+ "Under Thailand's Personal Data Protection Act you can ask us what information about you we hold, ask us to correct it or delete it, and withdraw a consent you gave us. Email":'ตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล (PDPA) คุณขอดูได้ว่าเรามีข้อมูลอะไรของคุณบ้าง ขอให้แก้ไขหรือลบ และถอนความยินยอมที่เคยให้ไว้ได้ ส่งอีเมลมาที่',
+ 'and we will answer you. You can also stop website analytics yourself by blocking it in your browser or with a browser extension.':'แล้วเราจะตอบกลับคุณ และคุณปิดการเก็บสถิติเว็บด้วยตัวเองได้ โดยบล็อกในเบราว์เซอร์หรือใช้ส่วนขยายของเบราว์เซอร์',
+ 'When you read the website':'เมื่อคุณเข้ามาอ่านเว็บไซต์',
+ 'We use Google Analytics to count visits and see which pages people read. It tells us things like the pages you opened, roughly which country you are in, and what kind of device and browser you used. We use it to decide what to write and what to improve.':'เราใช้ Google Analytics นับจำนวนครั้งที่มีคนเข้าเว็บ และดูว่าคนอ่านหน้าไหนบ้าง สิ่งที่เห็นคือหน้าที่คุณเปิด ประเทศโดยคร่าว และชนิดของเครื่องกับเบราว์เซอร์ที่ใช้ เราใช้ข้อมูลนี้ตัดสินใจว่าจะเขียนเรื่องอะไรและควรปรับอะไรให้ดีขึ้น',
+ 'We also record a few actions as plain labels: opening a demo game, clicking a contact link, clicking a request-a-quote button, and sending the enquiry form. These carry only fixed labels such as which game and whether you played by camera or by tapping. We never send the words on the page, the addresses you click, anything you typed into the form, or any image you uploaded.':'เราบันทึกการกระทำบางอย่างเป็นป้ายกำกับสั้นๆ ด้วย เช่น เปิดเล่นเกมเดโม กดลิงก์ติดต่อ กดปุ่มขอใบเสนอราคา และส่งฟอร์มบรีฟ ป้ายเหล่านี้มีแค่ข้อมูลตายตัว เช่น เล่นเกมไหน และเล่นด้วยกล้องหรือแตะจอ เราไม่เคยส่งข้อความบนหน้าเว็บ ลิงก์ที่คุณกด สิ่งที่คุณพิมพ์ในฟอร์ม หรือรูปที่คุณอัปโหลดออกไป',
+ "This website keeps three small markers in your browser. None of them holds your name or contact details: whether the sound in our demo games is on or off, a marker that tells us a device belongs to our own team so our visits are not counted, and a timestamp used once to count a completed enquiry.":'เว็บไซต์นี้เก็บเครื่องหมายเล็กๆ ไว้ในเบราว์เซอร์ของคุณ 3 อย่าง ไม่มีอันไหนเก็บชื่อหรือข้อมูลติดต่อของคุณเลย ได้แก่ เสียงในเกมเดโมเปิดหรือปิดอยู่ เครื่องหมายบอกว่าเครื่องนี้เป็นของทีมเราเองเพื่อไม่ให้นับการเข้าเว็บของเรา และเวลาที่ใช้นับการส่งบรีฟสำเร็จหนึ่งครั้ง',
+ 'When you send us an enquiry':'เมื่อคุณส่งบรีฟมาหาเรา',
+ 'The enquiry form asks for your name, email and a description of your project, and optionally your company, phone number, service, timeline and budget. It is delivered to our company mailbox by a service called FormSubmit. We use what you send to answer you and to work on the project you asked about. We do not sell it, and we do not add you to a mailing list.':'ฟอร์มบรีฟขอชื่อ อีเมล และรายละเอียดโครงการของคุณ ส่วนบริษัท เบอร์โทร บริการที่สนใจ ช่วงเวลา และงบประมาณ กรอกหรือไม่กรอกก็ได้ ข้อมูลจะถูกส่งเข้ากล่องอีเมลของบริษัทผ่านบริการชื่อ FormSubmit เราใช้สิ่งที่คุณส่งมาเพื่อตอบกลับและทำงานในโครงการที่คุณถามมาเท่านั้น เราไม่ขายข้อมูลนี้ และไม่เอาไปใส่รายชื่อส่งจดหมายข่าว',
+ 'We do not delete enquiry emails on a schedule. They stay in our company mailbox so we can look back at what we discussed, until you ask us to delete yours or we clear them out. Email us any time and we will delete yours.':'เราไม่ได้ตั้งเวลาลบอีเมลบรีฟโดยอัตโนมัติ อีเมลจะอยู่ในกล่องอีเมลของบริษัท เพื่อให้เรากลับไปดูสิ่งที่เคยคุยกันไว้ได้ จนกว่าคุณจะขอให้ลบ หรือเราลบออกเอง ส่งอีเมลมาบอกเราเมื่อไหร่ก็ได้ แล้วเราจะลบให้',
+ 'When you play the demo games':'เมื่อคุณเล่นเกมเดโม',
+ 'The Playground games run in your own browser.':'เกมในหน้าพื้นที่ทดลองทำงานในเบราว์เซอร์ของคุณเอง',
+ "The Lucky Wheel can ask for a name and a phone number or email before a spin. That is a demonstration of how sign-up works at a real booth. What you type stays in your browser's memory, is never sent to us, and disappears when you close or reload the page.":'Lucky Wheel อาจขอชื่อกับเบอร์โทรหรืออีเมลก่อนหมุน นั่นคือการสาธิตว่าการลงชื่อที่บูธจริงทำงานอย่างไร สิ่งที่คุณพิมพ์อยู่ในหน่วยความจำของเบราว์เซอร์เท่านั้น ไม่เคยถูกส่งมาหาเรา และหายไปเมื่อคุณปิดหรือโหลดหน้านี้ใหม่',
+ 'The camera games use your camera only while a round is running. Your camera picture is read on your own device to find your hand or your face. No picture or video is recorded, saved or sent anywhere, and the camera switches off when the round ends. Your browser asks your permission first, and you can say no and play by tapping instead.':'เกมที่ใช้กล้องจะเปิดกล้องเฉพาะตอนที่กำลังเล่นรอบนั้นอยู่ ภาพจากกล้องถูกอ่านบนเครื่องของคุณเองเพื่อหาตำแหน่งมือหรือใบหน้า ไม่มีภาพหรือวิดีโอถูกบันทึก เก็บไว้ หรือส่งไปที่ไหน และกล้องจะปิดเมื่อจบรอบ เบราว์เซอร์จะขออนุญาตคุณก่อน คุณปฏิเสธแล้วเล่นด้วยการแตะจอแทนได้',
+ 'Some games let you add your own pictures. Those pictures stay in your browser and are never uploaded to us.':'บางเกมให้คุณใส่รูปของคุณเองได้ รูปเหล่านั้นอยู่ในเบราว์เซอร์ของคุณ ไม่เคยถูกอัปโหลดมาหาเรา',
+ 'Other services this site uses':'บริการอื่นที่เว็บไซต์นี้ใช้',
+ 'Opening a page on this website also contacts these companies, which will see your IP address because your browser asks them for something:':'การเปิดหน้าเว็บนี้มีการติดต่อไปยังบริษัทเหล่านี้ด้วย ซึ่งจะเห็นหมายเลข IP ของคุณ เพราะเบราว์เซอร์ของคุณไปขอบางอย่างจากเขา',
+ 'Google, for Google Analytics and for the fonts the site uses.':'Google สำหรับ Google Analytics และฟอนต์ที่เว็บนี้ใช้',
+ 'Google Maps, for the map on our contact page.':'Google Maps สำหรับแผนที่ในหน้าติดต่อเรา',
+ 'FormSubmit, but only at the moment you send the enquiry form.':'FormSubmit เฉพาะตอนที่คุณกดส่งฟอร์มบรีฟ',
+ 'Vercel, the company that serves this website.':'Vercel บริษัทที่ให้บริการพื้นที่เว็บไซต์นี้',
+ 'Your choices':'สิทธิ์ของคุณ',
+ 'Changes to this page':'การเปลี่ยนแปลงหน้านี้',
+ 'If we change how this website handles information, we will update this page and the date at the top.':'ถ้าเราเปลี่ยนวิธีดูแลข้อมูลบนเว็บไซต์นี้ เราจะปรับหน้านี้และวันที่ด้านบนให้ตรงกัน',
+ 'Contact us':'ติดต่อเรา'
+}).forEach(([en,th])=>add(en,th));
 export function translateThai(text) {
  const key=text.replace(/\s+/g,' ').trim();
  if (thaiCopy.has(key)) return thaiCopy.get(key);

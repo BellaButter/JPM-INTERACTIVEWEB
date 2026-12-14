@@ -1802,3 +1802,9 @@ html[lang="th"] .service-hero h1 { font-size: clamp(32px, 3.8vw, 52px); line-hei
 .wide-play .custom-game-overlay .kit-mascot { width: 80px; height: 80px; }
 @keyframes wide-toss { 40% { translate: -50% 6px; rotate: -8deg; } }
 @media (max-width: 600px) { .wide-board { height: 320px; } .wide-thrower { width: 62px; height: 62px; } }
+
+/* Legal pages (privacy policy, 2026-12-14): one readable column for long plain text. */
+.legal-text { max-width: 62rem; }
+.legal-text > h2 { margin-top: var(--space-lg, 2rem); }
+.legal-text > p, .legal-text > ul { max-width: 68ch; }
+.legal-text > ul { display: flex; flex-direction: column; gap: 10px; }

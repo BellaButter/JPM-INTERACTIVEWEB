@@ -55,7 +55,8 @@
     "insights/catch-game-for-events.html",
     "insights/led-game-scene.html",
     "partner-with-us.html",
-    "contact.html"
+    "contact.html",
+    "privacy.html"
   ],
   "thaiRoutes": [
     "th/index.html",
@@ -112,7 +113,8 @@
     "th/insights/catch-game-for-events.html",
     "th/insights/led-game-scene.html",
     "th/partner-with-us.html",
-    "th/contact.html"
+    "th/contact.html",
+    "th/privacy.html"
   ],
   "noindexRoutes": [
     "thank-you.html",
