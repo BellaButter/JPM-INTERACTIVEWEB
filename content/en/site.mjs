@@ -419,7 +419,40 @@ export const articles = [
   ], faqs: [
     ['Does JPM Media Space build physical sets?', 'No. We make the game and the set on screen, and we can work with the stand builder you use.'],
     ['Do we need to rent the LED screen ourselves?', 'Yes. Screens are not part of our work. Send us the screen specs and we design the game to suit them.']
-  ], readNext: ['interactive-wall.html', 'Read next: What is an interactive wall?'], actions: [['Send us your theme and screen specs', 'contact.html?service=Interactive%20Games'], ['See our work', 'case-studies.html', true]] }
+  ], readNext: ['interactive-wall.html', 'Read next: What is an interactive wall?'], actions: [['Send us your theme and screen specs', 'contact.html?service=Interactive%20Games'], ['See our work', 'case-studies.html', true]] },
+  // Dec-Jan plan 1 (owner-reviewed 2026-12-17; owner: the event price includes the sensor). Cover: owner pick, Magnific stock 50272582.
+  { slug: 'interactive-wall-cost', title: 'How much does an interactive wall for events cost, and what changes the price?', metaTitle: 'Interactive Wall Cost for Events: Starting Price and What Changes It', description: `Interactive wall content for events starts at ${packages[0].items[1].startingPrice.toLocaleString('en-US')} baht, sensor included, screen and projector not included. What the price covers, what changes it, and what to send for a quote.`, topic: 'led-projection-immersive', category: 'Practical Guides', published: '2026-12-17', updated: '2026-12-17', cover: { image: 'interactive-wall-cost-cover.webp', alt: 'A child touches a wall of coloured lights in a dark room.', caption: 'Stock photo by ekoneva695 / Magnific, not a JPM Media Space project.' }, summary: `Interactive wall content and software for events from JPM Media Space starts at ${packages[0].items[1].startingPrice.toLocaleString('en-US')} baht, and permanent installations start at ${packages[1].items[1].startingPrice.toLocaleString('en-US')} baht. Neither price includes a screen or projector. The event starting price includes the sensor. The final price depends on the visuals you need, how you want people to play, and your space.`, status: 'published', readTime: '3 min', sections: [
+    ['An interactive wall budget has two parts', ['The first part is what people see and play with: the content and software. The second part is what shows the picture: an LED screen or projector. We take care of the first part; the second usually comes from the organiser, the stand builder, or a screen rental company. When you compare prices, ask every supplier which parts their figure covers. We choose the sensor that reads where people are or how they move to suit your space, and it is included in the event starting price.', { table: { head: ['Part of the job', 'Is it part of our work?'], rows: [
+      ['Visuals, sound, and software that respond to people', 'Included'],
+      ['One prototype version, and testing before the event opens', 'Included'],
+      ['Our technical team on site from opening to close', 'Included'],
+      ['Sensor, such as LiDAR or a depth camera', 'Included'],
+      ['Sign-up or QR before play, and a player summary', 'Add-on service'],
+      ['LED screen or projector', 'Not included'],
+      ['Wall structure and stand building', 'Not included']
+    ] } }]],
+    ['What changes the price', [{ list: [
+      ['New visuals:', 'building on brand visuals you already have takes less time than creating a whole new world.'],
+      ['How people play:', 'a picture that responds as people walk past is simpler than a game with rules, scores, and a timer.'],
+      ['Size and shape of the wall:', 'curved walls, corners, or several screens side by side need more design and testing.'],
+      ['Number of scenes and languages:', 'each set is designed and tested separately.'],
+      ['Data connections:', 'for example, sending player details to your brand’s CRM.'],
+      ['Timing:', 'content that arrives late or changes after work starts means redoing visuals and testing again.']
+    ] }]],
+    ['Why events and permanent installations are priced differently', `An event wall runs for a few days and has to make people stop and play straight away. It starts at ${packages[0].items[1].startingPrice.toLocaleString('en-US')} baht. A permanent wall in a lobby, museum, or flagship store runs every day, can change its content with the season, and comes with a 1-year warranty, so it starts at ${packages[1].items[1].startingPrice.toLocaleString('en-US')} baht. See both on [our packages page](packages.html).`],
+    ['Where to start on a limited budget', ['Pick the one moment you want people to remember and do that scene well, such as a product appearing on the wall when someone raises a hand. One scene people understand at once often works better than several that need explaining. The first things to cut are extra scenes, effects, and system connections you do not need yet.', 'To see one before you decide, look at our [Punthai Coffee project](case-studies/punthai-coffee.html), where people stood in front of the screen and reached into the scene, or try the [Light Canvas demo](playground.html#light-canvas), where the picture follows your finger.']],
+    ['Send us these five things for a closer estimate', [{ ordered: true, list: [
+      'Event date and venue',
+      'Wall size or booth plan',
+      'The screen or projector you have, with its resolution; if you do not have one yet, just say so',
+      'What you want people to do, or remember after playing',
+      'Your budget range, so we can propose the best value within it'
+    ] }, 'If you want the wall to be a game people queue for, see our [booth game service](interactive-event-games.html), or read [what goes into a booth game budget](insights/event-game-budget.html).']]
+  ], faqs: [
+    ['What is the starting price of an interactive wall for events?', `Content and software start at ${packages[0].items[1].startingPrice.toLocaleString('en-US')} baht. That includes the sensor but not a screen or projector. The final price is set in your quotation, based on the agreed scope.`],
+    ['Do we need to rent the screen ourselves?', 'Yes. The screen or projector usually comes from the organiser or a rental company. Send us the specs and we make the content to fit it.'],
+    ['Can we use the same wall at our next event?', 'Yes. Tell us from the start that you plan to use it more than once, and we will design it so the content is easy to change. The next event may have costs for adjusting the visuals, the size, and on-site work.']
+  ], readNext: ['interactive-wall.html', 'Read next: What is an interactive wall?'], actions: [['Send us your wall size for a quote', 'contact.html?service=Interactive%20LED%20%26%20Projection%20Content'], ['See packages', 'packages.html', true]] }
 ];
 
 // Home FAQ (2026-10-26, expanded 2026-10-27). Answers stay within owner-approved facts: package prices,
