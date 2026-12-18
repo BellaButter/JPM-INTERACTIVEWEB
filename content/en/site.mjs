@@ -2,7 +2,8 @@
 export const studio = {
   name: 'JPM Media Space', email: 'jpmmediaspace@gmail.com', phone: '096-282-6224',
   line: 'https://line.me/R/ti/p/@328opglx?oat_content=qr',
-  // Official profiles listed in Organization sameAs (schema only, not shown on the page).
+  // Official profiles listed in Organization sameAs. LinkedIn is also linked in the footer.
+  linkedin: 'https://www.linkedin.com/company/147137529/',
   facebook: 'https://www.facebook.com/p/JPM-Media-Space-61591203591000/',
   googleMaps: 'https://maps.google.com/?cid=8096623963810198788',
   heroIntroduction: 'Interactive games and content for touchscreens, LED walls, projectors, and sensors, designed for event booths. We test every system before show day, and the team that built it stays on site until the event ends.',
